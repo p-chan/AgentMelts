@@ -21,3 +21,4 @@
 "settings.language.system" = "システムに合わせる";
 "settings.restartNote" = "言語の変更は再起動後に反映されます";
 "settings.restart" = "今すぐ再起動";
+"settings.saveFailed" = "%@ に保存できなかったため、変更は再起動後に元に戻ります";

@@ -16,6 +16,9 @@ final class Preferences: ObservableObject {
         }
     }
 
+    /// Set when the config file couldn't be written, so the UI can say the change won't persist.
+    @Published private(set) var saveError: String?
+
     /// The language at launch. Language changes take effect after a restart.
     let languageAtLaunch: AppLanguage
 
@@ -55,6 +58,11 @@ final class Preferences: ObservableObject {
 
     private func save() {
         guard !isReloading else { return }
-        try? file.save(config)
+        do {
+            try file.save(config)
+            saveError = nil
+        } catch {
+            saveError = L("settings.saveFailed", (file.url.path as NSString).abbreviatingWithTildeInPath)
+        }
     }
 }

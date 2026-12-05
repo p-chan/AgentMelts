@@ -21,3 +21,4 @@
 "settings.language.system" = "System Default";
 "settings.restartNote" = "Restart %@ to apply the language change.";
 "settings.restart" = "Restart Now";
+"settings.saveFailed" = "Couldn't save to %@. Changes will be lost when the app restarts.";

@@ -23,9 +23,15 @@ struct SettingsView: View {
                 }
             }
 
-            Picker(L("settings.interval"), selection: $preferences.intervalMinutes) {
-                ForEach(MeltConfig.allowedIntervals, id: \.self) { minutes in
-                    Text(Self.minutesText(minutes)).tag(minutes)
+            Section {
+                Picker(L("settings.interval"), selection: $preferences.intervalMinutes) {
+                    ForEach(MeltConfig.allowedIntervals, id: \.self) { minutes in
+                        Text(Self.minutesText(minutes)).tag(minutes)
+                    }
+                }
+            } footer: {
+                if let saveError = preferences.saveError {
+                    Text(saveError).foregroundStyle(.red)
                 }
             }
         }
