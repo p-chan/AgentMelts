@@ -10,15 +10,15 @@ public final class SnapshotStorage: @unchecked Sendable {
     }
 
     private enum Key {
-        static func snapshot(_ id: ProviderID) -> String { "snapshot.\(id.rawValue)" }
+        static func snapshot(_ id: String) -> String { "snapshot.\(id)" }
     }
 
-    public func snapshot(for id: ProviderID) -> UsageSnapshot? {
+    public func snapshot(for id: String) -> UsageSnapshot? {
         guard let data = defaults.data(forKey: Key.snapshot(id)) else { return nil }
         return try? JSONDecoder().decode(UsageSnapshot.self, from: data)
     }
 
-    public func save(_ snapshot: UsageSnapshot, for id: ProviderID) {
+    public func save(_ snapshot: UsageSnapshot, for id: String) {
         guard let data = try? JSONEncoder().encode(snapshot) else { return }
         defaults.set(data, forKey: Key.snapshot(id))
     }

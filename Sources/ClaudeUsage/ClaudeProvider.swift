@@ -1,4 +1,18 @@
 import Foundation
+import MeltCore
+
+/// Looks up a string in this module's translations.
+func L(_ key: String, _ arguments: CVarArg...) -> String {
+    let format = NSLocalizedString(key, bundle: .module, comment: "")
+    return arguments.isEmpty ? format : String(format: format, arguments: arguments)
+}
+
+extension UsageError {
+    static var claudeReloginRequired: UsageError { .provider(L("error.reloginRequired")) }
+    static var claudeMissingScope: UsageError { .provider(L("error.missingScope")) }
+    static var claudeKeychainTimeout: UsageError { .provider(L("error.keychainTimeout")) }
+    static func claudeKeychainFailed(status: Int32) -> UsageError { .provider(L("error.keychainFailed", Int(status))) }
+}
 
 // MARK: - Credentials
 
@@ -21,11 +35,11 @@ public enum ClaudeCredentialParser {
             throw UsageError.invalidResponse(L("invalid.claudeCredentials"))
         }
         guard let oauth = root["claudeAiOauth"] as? [String: Any] else {
-            if root["mcpOAuth"] != nil { throw UsageError.reloginRequired }
+            if root["mcpOAuth"] != nil { throw UsageError.claudeReloginRequired }
             throw UsageError.notLoggedIn(L("detail.noClaudeAiOauth"))
         }
         guard let token = JSON.string(oauth["accessToken"]) else {
-            throw UsageError.reloginRequired
+            throw UsageError.claudeReloginRequired
         }
         let expiresAt = JSON.double(oauth["expiresAt"]).map { Date(timeIntervalSince1970: $0 / 1000) }
         return ClaudeCredentials(
@@ -86,9 +100,9 @@ public struct ClaudeKeychainCLICredentialSource: ClaudeCredentialSource {
                 timeout: timeout
             )
         } catch is Subprocess.TimeoutError {
-            throw UsageError.keychainTimeout
+            throw UsageError.claudeKeychainTimeout
         } catch {
-            throw UsageError.keychainFailed(status: -1)
+            throw UsageError.claudeKeychainFailed(status: -1)
         }
 
         switch output.status {
@@ -97,7 +111,7 @@ public struct ClaudeKeychainCLICredentialSource: ClaudeCredentialSource {
         case 44:
             return try await fallback.load()
         default:
-            throw UsageError.keychainFailed(status: output.status)
+            throw UsageError.claudeKeychainFailed(status: output.status)
         }
     }
 
@@ -124,7 +138,9 @@ public struct ClaudeKeychainCLICredentialSource: ClaudeCredentialSource {
 // MARK: - Provider
 
 public struct ClaudeProvider: UsageProvider {
-    public let id: ProviderID = .claude
+    public let id = "claude"
+    public let displayName = "Claude"
+    static let cliName = "Claude Code"
     public var credentials: ClaudeCredentialSource
     public var http: HTTPClient
 
@@ -140,10 +156,10 @@ public struct ClaudeProvider: UsageProvider {
         let now = Date()
         // Don't send an expired token (we never refresh it ourselves).
         if let expiresAt = creds.expiresAt, expiresAt <= now {
-            throw UsageError.tokenExpired(.claude)
+            throw UsageError.tokenExpired(cliName: Self.cliName)
         }
         if !creds.scopes.isEmpty, !creds.scopes.contains("user:profile") {
-            throw UsageError.missingScope
+            throw UsageError.claudeMissingScope
         }
 
         let (data, response) = try await http.get(Self.endpoint, headers: [
@@ -157,10 +173,10 @@ public struct ClaudeProvider: UsageProvider {
         case 200..<300:
             return try Self.parseUsage(data, plan: Self.planName(creds), fetchedAt: Date())
         case 401:
-            throw UsageError.unauthorized(.claude)
+            throw UsageError.unauthorized(cliName: Self.cliName)
         case 403:
             let body = String(decoding: data, as: UTF8.self)
-            throw body.contains("user:profile") ? UsageError.missingScope : UsageError.forbidden
+            throw body.contains("user:profile") ? UsageError.claudeMissingScope : UsageError.forbidden
         case 429:
             throw UsageError.rateLimited(retryAfter: HTTPClient.retryAfter(response))
         default:

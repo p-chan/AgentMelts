@@ -1,0 +1,4 @@
+"error.apiKeyLogin" = "Codex is logged in with an API key, so usage isn't available.";
+"detail.noCodexAuth" = "~/.codex/auth.json not found";
+"detail.noCodexTokens" = "auth.json has no tokens";
+"invalid.codexAuth" = "auth.json isn't JSON";

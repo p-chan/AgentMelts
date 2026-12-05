@@ -11,19 +11,23 @@ let package = Package(
         .executable(name: "melt-check", targets: ["melt-check"]),
     ],
     targets: [
-        // Fetching and config. Depends only on Foundation.
+        // Shared fetching infrastructure and config. Depends only on Foundation.
         .target(name: "MeltCore", resources: [.process("Resources")]),
         // Menu bar and Settings UI, shared by the apps.
-        .target(
-            name: "MeltApp",
-            dependencies: ["MeltCore"],
-            // Copy lobe-icons as a folder so its LICENSE stays next to the icons.
-            resources: [.process("Resources"), .copy("lobe-icons")]
-        ),
-        .executableTarget(name: "ClaudeMelt", dependencies: ["MeltApp", "MeltCore"]),
-        .executableTarget(name: "CodexMelt", dependencies: ["MeltApp", "MeltCore"]),
-        .executableTarget(name: "melt-check", dependencies: ["MeltCore"]),
+        .target(name: "MeltApp", dependencies: ["MeltCore"], resources: [.process("Resources")]),
+
+        // Per-service fetching.
+        .target(name: "ClaudeUsage", dependencies: ["MeltCore"], resources: [.process("Resources")]),
+        .target(name: "CodexUsage", dependencies: ["MeltCore"], resources: [.process("Resources")]),
+
+        // The apps. lobe-icons is copied as a folder so its LICENSE stays next to the icon.
+        .executableTarget(name: "ClaudeMelt", dependencies: ["MeltApp", "ClaudeUsage"], resources: [.copy("lobe-icons")]),
+        .executableTarget(name: "CodexMelt", dependencies: ["MeltApp", "CodexUsage"], resources: [.copy("lobe-icons")]),
+        .executableTarget(name: "melt-check", dependencies: ["MeltCore", "ClaudeUsage", "CodexUsage"]),
+
         .testTarget(name: "MeltCoreTests", dependencies: ["MeltCore"]),
+        .testTarget(name: "ClaudeUsageTests", dependencies: ["ClaudeUsage", "MeltCore"]),
+        .testTarget(name: "CodexUsageTests", dependencies: ["CodexUsage", "MeltCore"]),
     ],
     swiftLanguageModes: [.v5]
 )

@@ -1,0 +1,7 @@
+"error.reloginRequired" = "Claude Code has no OAuth credentials. Run claude and log in again.";
+"error.missingScope" = "The token lacks the user:profile scope. Run claude and log in again.";
+"error.keychainTimeout" = "Reading the keychain timed out. Check for a permission dialog.";
+"error.keychainFailed" = "Couldn't read the keychain (security exit code %ld).";
+"detail.noClaudeCredentials" = "not in the keychain or ~/.claude/.credentials.json";
+"detail.noClaudeAiOauth" = "claudeAiOauth is missing";
+"invalid.claudeCredentials" = "the Claude credentials aren't JSON";

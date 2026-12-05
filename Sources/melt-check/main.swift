@@ -1,4 +1,6 @@
 import Foundation
+import ClaudeUsage
+import CodexUsage
 import MeltCore
 
 // Fetches once without UI and prints the result. Never prints tokens.
@@ -15,12 +17,12 @@ var failed = false
 for provider in providers {
     do {
         let snapshot = try await provider.fetch()
-        print("[\(provider.id.displayName)] Plan: \(snapshot.plan ?? "?")")
+        print("[\(provider.displayName)] Plan: \(snapshot.plan ?? "?")")
         print("  Session: \(describe(snapshot.session))")
         print("  Weekly:  \(describe(snapshot.weekly))")
     } catch {
         failed = true
-        print("[\(provider.id.displayName)] Error: \((error as? LocalizedError)?.errorDescription ?? "\(type(of: error))")")
+        print("[\(provider.displayName)] Error: \((error as? LocalizedError)?.errorDescription ?? "\(type(of: error))")")
     }
 }
 

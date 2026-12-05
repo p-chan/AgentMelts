@@ -1,0 +1,7 @@
+"error.reloginRequired" = "Claude Code に OAuth の認証情報がありません。claude で再ログインしてください";
+"error.missingScope" = "トークンに user:profile スコープがありません。claude で再ログインしてください";
+"error.keychainTimeout" = "キーチェーンの読み取りがタイムアウトしました(許可ダイアログを確認してください)";
+"error.keychainFailed" = "キーチェーンを読めませんでした(security の終了コード %ld)";
+"detail.noClaudeCredentials" = "キーチェーンにも ~/.claude/.credentials.json にもありません";
+"detail.noClaudeAiOauth" = "claudeAiOauth がありません";
+"invalid.claudeCredentials" = "Claude の認証情報が JSON ではありません";
