@@ -38,9 +38,20 @@ Claude Code と Codex が Mac に保存しているログイン情報を読み�
 
 ClaudeMelt は `/usr/bin/security` でキーチェーンを読みます。初回と、Claude Code がログイン情報を更新した後に、macOS がアクセスの許可を求めることがあります。
 
+## インストール
+
+[Homebrew](https://brew.sh) で入れられます。
+
+```sh
+brew install p-chan/tap/claudemelt
+brew install p-chan/tap/codexmelt
+```
+
+[Releases](https://github.com/p-chan/AgentMelts/releases) から zip をダウンロードすることもできます。アプリは Developer ID で署名され、Apple の公証を受けています。
+
 ## 動作環境
 
-- macOS 26 以降
+- Apple シリコンの Mac で macOS 26 以降
 - Claude のサブスクリプションで Claude Code にログインしているか、ChatGPT で Codex にログインしていること（API キーでのログインには対応していません）
 
 ## ビルド
@@ -52,13 +63,28 @@ scripts/build-app.sh            # build/ClaudeMelt.app と build/CodexMelt.app �
 scripts/build-app.sh ClaudeMelt # 片方だけ作る
 ```
 
-アプリはアドホック署名されます。
+アプリはアドホック署名されます。Developer ID で署名する（Hardened Runtime を有効にする）ときは、`CODESIGN_IDENTITY` を指定します。
+
+```sh
+CODESIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh
+```
 
 画面を使わずに、コマンドラインで取得を確かめることもできます。
 
 ```sh
 swift run melt-check
 ```
+
+## リリース
+
+アプリごとにリリースします。`claudemelt-v<バージョン>` か `codexmelt-v<バージョン>` のタグを push します。
+
+```sh
+git tag claudemelt-v0.1.0
+git push origin claudemelt-v0.1.0
+```
+
+[Release ワークフロー](.github/workflows/release.yml) が、アプリのビルド、Developer ID での署名、公証、zip を載せた GitHub Release の公開を行い、[p-chan/homebrew-tap](https://github.com/p-chan/homebrew-tap) に cask の更新を依頼します。
 
 ## 設定
 
