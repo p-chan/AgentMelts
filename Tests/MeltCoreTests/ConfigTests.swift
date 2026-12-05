@@ -21,6 +21,9 @@ final class ConfigTests: XCTestCase {
         XCTAssertEqual(ConfigFile.parse(Data("not json".utf8)), MeltConfig())
         let invalid = #"{"refreshIntervalMinutes": 7, "language": "fr"}"#
         XCTAssertEqual(ConfigFile.parse(Data(invalid.utf8)), MeltConfig())
+        // Non-finite numbers must not crash the conversion to Int.
+        XCTAssertEqual(ConfigFile.parse(Data(#"{"refreshIntervalMinutes": "NaN"}"#.utf8)), MeltConfig())
+        XCTAssertEqual(ConfigFile.parse(Data(#"{"refreshIntervalMinutes": "1e400"}"#.utf8)), MeltConfig())
         let valid = #"{"refreshIntervalMinutes": 5, "language": "ja"}"#
         XCTAssertEqual(ConfigFile.parse(Data(valid.utf8)), MeltConfig(refreshIntervalMinutes: 5, language: "ja"))
     }

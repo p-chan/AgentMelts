@@ -86,7 +86,9 @@ enum JSON {
     }
 
     static func int(_ value: Any?) -> Int? {
-        double(value).map { Int($0) }
+        // Int(_:) traps on NaN, infinity, or out-of-range values.
+        guard let value = double(value), value.isFinite, abs(value) < 1e15 else { return nil }
+        return Int(value)
     }
 
     static func string(_ value: Any?) -> String? {
