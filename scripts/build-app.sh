@@ -13,6 +13,8 @@ if [ ${#APPS[@]} -eq 0 ]; then
 fi
 
 BIN_DIR="$(swift build -c release --show-bin-path)"
+# SwiftPM doesn't remove files that were moved out of a target, so start the resource bundles fresh.
+rm -rf "$BIN_DIR"/AgentMelts_*.bundle
 
 for NAME in "${APPS[@]}"; do
   case "$NAME" in
