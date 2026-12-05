@@ -17,6 +17,7 @@ Install only the ones you use. Each app runs on its own.
 - Shows the session and weekly windows, the time until each resets, and your plan in the menu.
 - Refreshes every 2 minutes by default, and once a few seconds after waking from sleep.
 - Pauses automatic refresh after a rate limit response (HTTP 429), until `Retry-After` (at most 24 hours) or for 5 minutes.
+- Launch at login, turned on in Settings. It's per Mac, so it isn't stored in the config file.
 - English and Japanese.
 
 ## How it works

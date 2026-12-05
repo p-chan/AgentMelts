@@ -21,4 +21,7 @@
 "settings.language.system" = "システムに合わせる";
 "settings.restartNote" = "言語の変更は再起動後に反映されます";
 "settings.restart" = "今すぐ再起動";
+"settings.launchAtLogin" = "ログイン時に起動";
+"settings.launchAtLogin.approval" = "システム設定で許可すると有効になります";
+"settings.launchAtLogin.open" = "システム設定を開く";
 "settings.saveFailed" = "%@ に保存できなかったため、変更は再起動後に元に戻ります";
