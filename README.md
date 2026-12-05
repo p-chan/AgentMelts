@@ -16,7 +16,7 @@ Install only the ones you use. Each app runs on its own.
 - Shows the percentage used in the menu bar: the session (5-hour) window, or the weekly window if there's no session window.
 - Shows the session and weekly windows, the time until each resets, and your plan in the menu.
 - Refreshes every 2 minutes by default, and once a few seconds after waking from sleep.
-- Pauses automatic refresh after a rate limit response (HTTP 429), until `Retry-After` or for 5 minutes.
+- Pauses automatic refresh after a rate limit response (HTTP 429), until `Retry-After` (at most 24 hours) or for 5 minutes.
 - English and Japanese.
 
 ## How it works
