@@ -38,9 +38,20 @@ The apps read the credentials that Claude Code and Codex already store on your M
 
 ClaudeMelt reads the keychain through `/usr/bin/security`. macOS may ask you to allow access the first time, and again after Claude Code updates its credentials.
 
+## Install
+
+With [Homebrew](https://brew.sh):
+
+```sh
+brew install p-chan/tap/claudemelt
+brew install p-chan/tap/codexmelt
+```
+
+Or download the zip from [Releases](https://github.com/p-chan/AgentMelts/releases). The apps are signed with Developer ID and notarized by Apple.
+
 ## Requirements
 
-- macOS 26 or later
+- macOS 26 or later on Apple silicon
 - Logged in to Claude Code with a Claude subscription, or to Codex with ChatGPT (API key login isn't supported)
 
 ## Build
@@ -52,13 +63,28 @@ scripts/build-app.sh            # builds build/ClaudeMelt.app and build/CodexMel
 scripts/build-app.sh ClaudeMelt # builds one app
 ```
 
-The apps are signed ad hoc.
+The apps are signed ad hoc. To sign with a Developer ID (with the Hardened Runtime), set `CODESIGN_IDENTITY`:
+
+```sh
+CODESIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh
+```
 
 To check fetching from the command line without the UI:
 
 ```sh
 swift run melt-check
 ```
+
+## Release
+
+Each app is released on its own. Push a tag named `claudemelt-v<version>` or `codexmelt-v<version>`:
+
+```sh
+git tag claudemelt-v0.1.0
+git push origin claudemelt-v0.1.0
+```
+
+The [Release workflow](.github/workflows/release.yml) builds the app, signs it with Developer ID, notarizes it, publishes a GitHub Release with the zip, and asks [p-chan/homebrew-tap](https://github.com/p-chan/homebrew-tap) to bump the cask.
 
 ## Configuration
 

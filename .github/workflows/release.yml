@@ -1,0 +1,139 @@
+# Push a tag such as claudemelt-v0.1.0 or codexmelt-v0.1.0 to release that app:
+# build, sign with Developer ID, notarize, publish a GitHub Release, and ask the
+# Homebrew tap to bump its cask.
+name: Release
+
+on:
+  push:
+    tags:
+      - claudemelt-v*
+      - codexmelt-v*
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  release:
+    runs-on: macos-26
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read the app and version from the tag
+        id: tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          case "$TAG" in
+            claudemelt-v*) app=ClaudeMelt ;;
+            codexmelt-v*) app=CodexMelt ;;
+            *) echo "unexpected tag: $TAG" >&2; exit 1 ;;
+          esac
+          version="${TAG#*-v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          {
+            echo "app=$app"
+            echo "version=$version"
+            echo "prefix=${TAG%%-v*}-v"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Import the signing certificate
+        env:
+          CODESIGN_CERTIFICATE: ${{ secrets.CODESIGN_CERTIFICATE }}
+          CODESIGN_CERTIFICATE_PASSWORD: ${{ secrets.CODESIGN_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(uuidgen)"
+          set +x
+          printf '%s' "$CODESIGN_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" \
+            -P "$CODESIGN_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
+          set -x
+          rm "$RUNNER_TEMP/certificate.p12"
+          # Put the new keychain first in the search list so codesign finds the identity.
+          read -ra keychains <<< "$(security list-keychains -d user | tr -d '"' | xargs)"
+          security list-keychains -d user -s "$keychain" "${keychains[@]}"
+
+      - name: Build and sign
+        env:
+          APP: ${{ steps.tag.outputs.app }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          BUILD_NUMBER: ${{ github.run_number }}
+          CODESIGN_IDENTITY: ${{ secrets.CODESIGN_IDENTITY }}
+        run: scripts/build-app.sh "$APP"
+
+      - name: Notarize and staple
+        env:
+          APP: ${{ steps.tag.outputs.app }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          NOTARY_API_KEY: ${{ secrets.NOTARY_API_KEY }}
+          NOTARY_API_KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
+          NOTARY_API_ISSUER: ${{ secrets.NOTARY_API_ISSUER }}
+        run: |
+          key="$RUNNER_TEMP/notary-api-key.p8"
+          set +x
+          printf '%s' "$NOTARY_API_KEY" > "$key"
+          set -x
+          zip="build/$APP-$VERSION.zip"
+          ditto -c -k --keepParent "build/$APP.app" "$zip"
+          xcrun notarytool submit "$zip" \
+            --key "$key" --key-id "$NOTARY_API_KEY_ID" --issuer "$NOTARY_API_ISSUER" \
+            --wait --timeout 1h --output-format json | tee result.json
+          id="$(jq -r .id result.json)"
+          status="$(jq -r .status result.json)"
+          xcrun notarytool log "$id" \
+            --key "$key" --key-id "$NOTARY_API_KEY_ID" --issuer "$NOTARY_API_ISSUER"
+          test "$status" = Accepted
+          # Staple the ticket so the app opens offline, then zip it again.
+          xcrun stapler staple "build/$APP.app"
+          rm "$zip"
+          ditto -c -k --keepParent "build/$APP.app" "$zip"
+          spctl --assess --type execute --verbose "build/$APP.app"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          APP: ${{ steps.tag.outputs.app }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          PREFIX: ${{ steps.tag.outputs.prefix }}
+        run: |
+          # Notes start from this app's previous release, not the other app's.
+          previous="$(git tag --list "$PREFIX*" --sort=-v:refname | grep -vx "$TAG" | head -1 || true)"
+          gh release create "$TAG" "build/$APP-$VERSION.zip" \
+            --repo "$GITHUB_REPOSITORY" --title "$APP $VERSION" --generate-notes \
+            ${previous:+--notes-start-tag "$previous"}
+
+  bump-tap:
+    needs: release
+    runs-on: ubuntu-slim
+    steps:
+      - name: Create a token for the tap
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: p-chan
+          repositories: homebrew-tap
+          permission-contents: write
+
+      - name: Ask the tap to bump its casks
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: gh api repos/p-chan/homebrew-tap/dispatches -f event_type=bump
