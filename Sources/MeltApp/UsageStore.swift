@@ -84,7 +84,10 @@ final class UsageStore: ObservableObject {
         self.state = state
 
         do {
-            let snapshot = try await provider.fetch()
+            // Fetch in an unstructured task so restarting the loop (e.g. on an interval change)
+            // doesn't cancel an in-flight request; the new loop skips its first refresh while this one finishes.
+            let provider = provider
+            let snapshot = try await Task { try await provider.fetch() }.value
             state.snapshot = snapshot
             state.error = nil
             state.cooldownUntil = nil
