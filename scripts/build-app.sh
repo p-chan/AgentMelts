@@ -36,6 +36,13 @@ for NAME in "${APPS[@]}"; do
     cp -R "$BIN_DIR/AgentMelts_${TARGET}.bundle" "$APP/Contents/Resources/"
   done
 
+  # App icon: compile the Icon Composer file into Assets.car (Liquid Glass) and an .icns fallback.
+  # actool resolves relative paths from somewhere else, so pass absolute ones.
+  xcrun actool "$PWD/Icons/${NAME}.icon" --compile "$PWD/$APP/Contents/Resources" \
+    --platform macosx --minimum-deployment-target 26.0 --app-icon "$NAME" \
+    --output-partial-info-plist "$PWD/$APP/actool.plist" >/dev/null
+  rm "$APP/actool.plist"
+
   cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -45,6 +52,8 @@ for NAME in "${APPS[@]}"; do
   <key>CFBundleName</key><string>${NAME}</string>
   <key>CFBundleDisplayName</key><string>${NAME}</string>
   <key>CFBundleExecutable</key><string>${NAME}</string>
+  <key>CFBundleIconName</key><string>${NAME}</string>
+  <key>CFBundleIconFile</key><string>${NAME}</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>${VERSION}</string>
   <key>CFBundleVersion</key><string>${BUILD_NUMBER}</string>

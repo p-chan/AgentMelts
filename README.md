@@ -91,6 +91,6 @@ I maintain the apps for the services I use. If I stop using one, its app may sto
 
 ## License
 
-[MIT](LICENSE). The menu bar icons are from [Lobe Icons](https://github.com/lobehub/lobe-icons) ([MIT](Sources/ClaudeMelt/lobe-icons/LICENSE)).
+[MIT](LICENSE). The menu bar icons and the logos in the app icons are from [Lobe Icons](https://github.com/lobehub/lobe-icons) ([MIT](Sources/ClaudeMelt/lobe-icons/LICENSE)).
 
 AgentMelts isn't affiliated with or endorsed by Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic. Codex and ChatGPT are trademarks of OpenAI.
