@@ -1,0 +1,4 @@
+"error.apiKeyLogin" = "Codex が API キーでログインしているため、使用量を取得できません";
+"detail.noCodexAuth" = "~/.codex/auth.json がありません";
+"detail.noCodexTokens" = "auth.json に tokens がありません";
+"invalid.codexAuth" = "auth.json が JSON ではありません";

@@ -1,4 +1,15 @@
 import Foundation
+import MeltCore
+
+/// Looks up a string in this module's translations.
+func L(_ key: String, _ arguments: CVarArg...) -> String {
+    let format = NSLocalizedString(key, bundle: .module, comment: "")
+    return arguments.isEmpty ? format : String(format: format, arguments: arguments)
+}
+
+extension UsageError {
+    static var codexApiKeyLogin: UsageError { .provider(L("error.apiKeyLogin")) }
+}
 
 public struct CodexCredentials: Sendable {
     public var accessToken: String
@@ -31,7 +42,7 @@ public enum CodexAuth {
         }
         guard let tokens = root["tokens"] as? [String: Any],
               let accessToken = JSON.string(tokens["access_token"]) else {
-            if JSON.string(root["OPENAI_API_KEY"]) != nil { throw UsageError.apiKeyLogin }
+            if JSON.string(root["OPENAI_API_KEY"]) != nil { throw UsageError.codexApiKeyLogin }
             throw UsageError.notLoggedIn(L("detail.noCodexTokens"))
         }
         return CodexCredentials(
@@ -43,7 +54,9 @@ public enum CodexAuth {
 }
 
 public struct CodexProvider: UsageProvider {
-    public let id: ProviderID = .codex
+    public let id = "codex"
+    public let displayName = "Codex"
+    static let cliName = "Codex"
     public var http: HTTPClient
 
     static let endpoint = URL(string: "https://chatgpt.com/backend-api/wham/usage")!
@@ -55,7 +68,7 @@ public struct CodexProvider: UsageProvider {
     public func fetch() async throws -> UsageSnapshot {
         let creds = try CodexAuth.load()
         if let expiresAt = creds.expiresAt, expiresAt <= Date() {
-            throw UsageError.tokenExpired(.codex)
+            throw UsageError.tokenExpired(cliName: Self.cliName)
         }
 
         var headers = [
@@ -72,7 +85,7 @@ public struct CodexProvider: UsageProvider {
         case 200..<300:
             return try Self.parseUsage(data, fetchedAt: Date())
         case 401:
-            throw UsageError.unauthorized(.codex)
+            throw UsageError.unauthorized(cliName: Self.cliName)
         case 403:
             throw UsageError.forbidden
         case 429:

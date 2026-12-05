@@ -13,10 +13,13 @@ if [ ${#APPS[@]} -eq 0 ]; then
 fi
 
 BIN_DIR="$(swift build -c release --show-bin-path)"
+# SwiftPM doesn't remove files that were moved out of a target, so start the resource bundles fresh.
+rm -rf "$BIN_DIR"/AgentMelts_*.bundle
 
 for NAME in "${APPS[@]}"; do
   case "$NAME" in
-    ClaudeMelt | CodexMelt) ;;
+    ClaudeMelt) PROVIDER=ClaudeUsage ;;
+    CodexMelt) PROVIDER=CodexUsage ;;
     *) echo "unknown app: $NAME" >&2; exit 1 ;;
   esac
 
@@ -29,7 +32,9 @@ for NAME in "${APPS[@]}"; do
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
   cp "$BIN_DIR/$NAME" "$APP/Contents/MacOS/$NAME"
   # Resources such as translations (SwiftPM resource bundles)
-  cp -R "$BIN_DIR"/AgentMelts_*.bundle "$APP/Contents/Resources/"
+  for TARGET in MeltCore MeltApp "$PROVIDER" "$NAME"; do
+    cp -R "$BIN_DIR/AgentMelts_${TARGET}.bundle" "$APP/Contents/Resources/"
+  done
 
   cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

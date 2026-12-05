@@ -1,25 +1,5 @@
 import Foundation
 
-public enum ProviderID: String, CaseIterable, Sendable, Codable {
-    case claude
-    case codex
-
-    public var displayName: String {
-        switch self {
-        case .claude: return "Claude"
-        case .codex: return "Codex"
-        }
-    }
-
-    /// A one-letter label for the menu bar.
-    public var shortLabel: String {
-        switch self {
-        case .claude: return "C"
-        case .codex: return "X"
-        }
-    }
-}
-
 public struct RateWindow: Sendable, Equatable, Codable {
     /// Percent used, 0–100.
     public var usedPercent: Double
@@ -60,33 +40,26 @@ public struct UsageSnapshot: Sendable, Equatable, Codable {
 /// Errors never contain credentials.
 public enum UsageError: Error, Equatable, Sendable, LocalizedError {
     case notLoggedIn(String)
-    case reloginRequired
-    case apiKeyLogin
-    case tokenExpired(ProviderID)
-    case unauthorized(ProviderID)
-    case missingScope
+    /// The token has expired; using the CLI (named by `cliName`) refreshes it.
+    case tokenExpired(cliName: String)
+    /// The token was rejected (401); using the CLI refreshes it.
+    case unauthorized(cliName: String)
     case forbidden
     case rateLimited(retryAfter: TimeInterval?)
-    case keychainTimeout
-    case keychainFailed(status: Int32)
     case http(status: Int)
     case network(String)
     case invalidResponse(String)
+    /// A provider-specific error, with a message already localized by the provider.
+    case provider(String)
 
     public var errorDescription: String? {
         switch self {
         case .notLoggedIn(let detail):
             return L("error.notLoggedIn", detail)
-        case .reloginRequired:
-            return L("error.reloginRequired")
-        case .apiKeyLogin:
-            return L("error.apiKeyLogin")
-        case .tokenExpired(let provider):
-            return L("error.tokenExpired", provider.cliName)
-        case .unauthorized(let provider):
-            return L("error.unauthorized", provider.cliName)
-        case .missingScope:
-            return L("error.missingScope")
+        case .tokenExpired(let cliName):
+            return L("error.tokenExpired", cliName)
+        case .unauthorized(let cliName):
+            return L("error.unauthorized", cliName)
         case .forbidden:
             return L("error.forbidden")
         case .rateLimited(let retryAfter):
@@ -94,31 +67,23 @@ public enum UsageError: Error, Equatable, Sendable, LocalizedError {
                 return L("error.rateLimited.seconds", Int(retryAfter.rounded(.up)))
             }
             return L("error.rateLimited")
-        case .keychainTimeout:
-            return L("error.keychainTimeout")
-        case .keychainFailed(let status):
-            return L("error.keychainFailed", Int(status))
         case .http(let status):
             return L("error.http", status)
         case .network(let message):
             return L("error.network", message)
         case .invalidResponse(let message):
             return L("error.invalidResponse", message)
+        case .provider(let message):
+            return message
         }
     }
 }
 
-extension ProviderID {
-    /// The CLI name used in error messages.
-    var cliName: String {
-        switch self {
-        case .claude: return "Claude Code"
-        case .codex: return "Codex"
-        }
-    }
-}
-
+/// A service whose usage an app shows.
 public protocol UsageProvider: Sendable {
-    var id: ProviderID { get }
+    /// A stable key, used to store the last snapshot (e.g. "claude").
+    var id: String { get }
+    /// The service name shown in the UI (e.g. "Claude").
+    var displayName: String { get }
     func fetch() async throws -> UsageSnapshot
 }

@@ -91,6 +91,6 @@ swift run melt-check
 
 ## ライセンス
 
-[MIT](LICENSE)。メニューバーのアイコンは [Lobe Icons](https://github.com/lobehub/lobe-icons)（[MIT](Sources/MeltApp/lobe-icons/LICENSE)）のものです。
+[MIT](LICENSE)。メニューバーのアイコンは [Lobe Icons](https://github.com/lobehub/lobe-icons)（[MIT](Sources/ClaudeMelt/lobe-icons/LICENSE)）のものです。
 
 AgentMelts は Anthropic や OpenAI とは関係がなく、推奨も受けていません。Claude と Claude Code は Anthropic の商標です。Codex と ChatGPT は OpenAI の商標です。

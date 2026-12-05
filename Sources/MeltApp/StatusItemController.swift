@@ -14,7 +14,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     private let refreshItem: NSMenuItem
     private var cancellable: AnyCancellable?
 
-    init(store: UsageStore, settings: SettingsWindowController) {
+    init(store: UsageStore, logo: NSImage?, settings: SettingsWindowController) {
         self.store = store
         self.settings = settings
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -24,7 +24,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
 
         let font = Self.monospacedDigitMenuBarFont()
         statusItem.button?.font = font
-        statusItem.button?.image = Self.logo(for: store.id, font: font)
+        statusItem.button?.image = Self.menuBarLogo(logo, name: store.provider.displayName, font: font)
         statusItem.button?.imagePosition = .imageLeading
         statusItem.menu = makeMenu()
         updateTitle()
@@ -94,18 +94,13 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     }
 
     /// The menu bar logo, as a template image so the system picks the color.
-    private static func logo(for id: ProviderID, font: NSFont) -> NSImage? {
-        let name = switch id {
-        case .claude: "claude-logo"
-        case .codex: "codex-logo"
-        }
-        guard let url = Bundle.module.url(forResource: name, withExtension: "pdf", subdirectory: "lobe-icons"),
-              let image = NSImage(contentsOf: url) else { return nil }
+    private static func menuBarLogo(_ logo: NSImage?, name: String, font: NSFont) -> NSImage? {
+        guard let image = logo?.copy() as? NSImage else { return nil }
         image.isTemplate = true
         // Match the text height.
         let side = (font.ascender - font.descender).rounded()
         image.size = NSSize(width: side, height: side)
-        image.accessibilityDescription = id.displayName
+        image.accessibilityDescription = name
         return image
     }
 

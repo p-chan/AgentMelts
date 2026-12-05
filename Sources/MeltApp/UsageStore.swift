@@ -2,6 +2,7 @@ import AppKit
 import Combine
 import Foundation
 import MeltCore
+import SwiftUI
 
 struct ProviderState {
     var snapshot: UsageSnapshot?
@@ -16,6 +17,8 @@ final class UsageStore: ObservableObject {
     @Published private(set) var state: ProviderState
 
     let provider: any UsageProvider
+    /// The bar color in the menu.
+    let tint: Color
     private let storage: SnapshotStorage
     private let preferences: Preferences
     private var intervalObserver: AnyCancellable?
@@ -25,8 +28,9 @@ final class UsageStore: ObservableObject {
     static let defaultCooldown: TimeInterval = 5 * 60
     static let wakeDelay: TimeInterval = 5
 
-    init(provider: any UsageProvider, storage: SnapshotStorage = SnapshotStorage(), preferences: Preferences) {
+    init(provider: any UsageProvider, tint: Color, storage: SnapshotStorage = SnapshotStorage(), preferences: Preferences) {
         self.provider = provider
+        self.tint = tint
         self.storage = storage
         self.preferences = preferences
         state = ProviderState(snapshot: storage.snapshot(for: provider.id))
@@ -46,8 +50,6 @@ final class UsageStore: ObservableObject {
             DispatchQueue.main.async { self?.startLoop() }
         }
     }
-
-    var id: ProviderID { provider.id }
 
     /// The menu bar text. The logo identifies the provider, so it's not included.
     var menuBarTitle: String {
@@ -91,7 +93,7 @@ final class UsageStore: ObservableObject {
             state.snapshot = snapshot
             state.error = nil
             state.cooldownUntil = nil
-            storage.save(snapshot, for: id)
+            storage.save(snapshot, for: provider.id)
         } catch let error as UsageError {
             // Keep the last value on failure.
             state.error = error

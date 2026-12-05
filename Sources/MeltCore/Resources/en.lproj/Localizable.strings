@@ -1,24 +1,12 @@
 "error.notLoggedIn" = "No login credentials found (%@).";
-"error.reloginRequired" = "Claude Code has no OAuth credentials. Run claude and log in again.";
-"error.apiKeyLogin" = "Codex is logged in with an API key, so usage isn't available.";
 "error.tokenExpired" = "The token has expired. It will be refreshed the next time you use %@.";
 "error.unauthorized" = "The token is invalid (401). It will be refreshed the next time you use %@.";
-"error.missingScope" = "The token lacks the user:profile scope. Run claude and log in again.";
 "error.forbidden" = "Access denied (403).";
 "error.rateLimited.seconds" = "Too many requests (429). Auto-refresh is paused for %ld seconds.";
 "error.rateLimited" = "Too many requests (429). Auto-refresh is paused for a while.";
-"error.keychainTimeout" = "Reading the keychain timed out. Check for a permission dialog.";
-"error.keychainFailed" = "Couldn't read the keychain (security exit code %ld).";
 "error.http" = "Server error (HTTP %ld).";
 "error.network" = "Network error: %@";
 "error.invalidResponse" = "Couldn't read the response: %@";
 
-"detail.noClaudeCredentials" = "not in the keychain or ~/.claude/.credentials.json";
-"detail.noClaudeAiOauth" = "claudeAiOauth is missing";
-"detail.noCodexAuth" = "~/.codex/auth.json not found";
-"detail.noCodexTokens" = "auth.json has no tokens";
-
 "invalid.notHTTP" = "not an HTTP response";
 "invalid.notJSONObject" = "not a JSON object";
-"invalid.claudeCredentials" = "the Claude credentials aren't JSON";
-"invalid.codexAuth" = "auth.json isn't JSON";

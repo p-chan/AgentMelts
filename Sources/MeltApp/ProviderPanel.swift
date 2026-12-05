@@ -7,7 +7,7 @@ struct ProviderPanel: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            ProviderSection(id: store.id, state: store.state, now: context.date)
+            ProviderSection(name: store.provider.displayName, tint: store.tint, state: store.state, now: context.date)
                 // Align horizontally with menu item text (standard padding).
                 .padding(.horizontal)
                 // Vertically, add to the menu's own inset to match the spacing around separators.
@@ -30,14 +30,15 @@ private enum Spacing {
 }
 
 private struct ProviderSection: View {
-    let id: ProviderID
+    let name: String
+    let tint: Color
     let state: ProviderState
     let now: Date
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.group) {
             HStack(alignment: .firstTextBaseline) {
-                Text(id.displayName).font(.headline)
+                Text(name).font(.headline)
                 if let plan = state.snapshot?.plan {
                     Text(plan).font(.caption).foregroundStyle(.secondary)
                 }
@@ -51,10 +52,10 @@ private struct ProviderSection: View {
             if let snapshot = state.snapshot {
                 // Omit windows the API doesn't return (e.g. the session window on Codex Plus).
                 if let session = snapshot.session {
-                    WindowRow(title: L("panel.session"), tint: id.barColor, window: session, now: now)
+                    WindowRow(title: L("panel.session"), tint: tint, window: session, now: now)
                 }
                 if let weekly = snapshot.weekly {
-                    WindowRow(title: L("panel.weekly"), tint: id.barColor, window: weekly, now: now)
+                    WindowRow(title: L("panel.weekly"), tint: tint, window: weekly, now: now)
                 }
                 if snapshot.session == nil, snapshot.weekly == nil {
                     Text(L("panel.noLimits")).font(.callout).foregroundStyle(.secondary)
@@ -164,17 +165,5 @@ private struct UsageBar: View {
             }
         }
         .frame(height: Spacing.unit)
-    }
-}
-
-extension ProviderID {
-    /// The bar color.
-    var barColor: Color {
-        switch self {
-        // Claude's brand color (the "claude" color in Claude Code's theme).
-        case .claude: return Color(red: 215 / 255, green: 119 / 255, blue: 87 / 255)
-        // White; black in light mode so it stays visible.
-        case .codex: return .primary
-        }
     }
 }

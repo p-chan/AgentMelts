@@ -66,8 +66,8 @@ public struct HTTPClient: Sendable {
 
 // MARK: - JSON
 
-enum JSON {
-    static func object(_ data: Data) throws -> [String: Any] {
+public enum JSON {
+    public static func object(_ data: Data) throws -> [String: Any] {
         guard let object = try? JSONSerialization.jsonObject(with: data),
               let dict = object as? [String: Any] else {
             throw UsageError.invalidResponse(L("invalid.notJSONObject"))
@@ -75,7 +75,7 @@ enum JSON {
         return dict
     }
 
-    static func double(_ value: Any?) -> Double? {
+    public static func double(_ value: Any?) -> Double? {
         switch value {
         case let number as NSNumber:
             // Don't treat JSON true/false as numbers.
@@ -88,13 +88,13 @@ enum JSON {
         }
     }
 
-    static func int(_ value: Any?) -> Int? {
+    public static func int(_ value: Any?) -> Int? {
         // Int(_:) traps on NaN, infinity, or out-of-range values.
         guard let value = double(value), value.isFinite, abs(value) < 1e15 else { return nil }
         return Int(value)
     }
 
-    static func string(_ value: Any?) -> String? {
+    public static func string(_ value: Any?) -> String? {
         guard let string = value as? String, !string.isEmpty else { return nil }
         return string
     }
@@ -214,8 +214,8 @@ public enum Subprocess {
 
 // MARK: - Plan
 
-enum PlanName {
-    static func display(_ raw: String?) -> String? {
+public enum PlanName {
+    public static func display(_ raw: String?) -> String? {
         guard let raw = raw?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }
         return raw.split(separator: "_").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
     }
