@@ -16,7 +16,8 @@
         {
           "glass": true,
           "image-name": "badge.svg",
-          "name": "badge"
+          "name": "badge",
+          "opacity": 0.5
         }
       ],
       "shadow": {
@@ -34,7 +35,8 @@
         {
           "glass": true,
           "image-name": "melt.svg",
-          "name": "melt"
+          "name": "melt",
+          "opacity": 0.5
         }
       ],
       "shadow": {
@@ -44,7 +46,7 @@
       "specular": true,
       "translucency": {
         "enabled": true,
-        "value": 0.5
+        "value": 0.8
       }
     }
   ],
