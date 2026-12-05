@@ -1,1 +1,95 @@
 # AgentMelts
+
+English | [日本語](README.ja.md)
+
+Menu bar apps for macOS that show how much of your coding agent's usage limit you've used.
+
+| App | Shows usage for |
+| --- | --- |
+| ClaudeMelt | Claude Code (Claude Pro / Max) |
+| CodexMelt | Codex (ChatGPT Plus / Pro) |
+
+Install only the ones you use. Each app runs on its own.
+
+## Features
+
+- Shows the percentage used in the menu bar: the session (5-hour) window, or the weekly window if there's no session window.
+- Shows the session and weekly windows, the time until each resets, and your plan in the menu.
+- Refreshes every 2 minutes by default, and once a few seconds after waking from sleep.
+- Pauses automatic refresh after a rate limit response (HTTP 429), until `Retry-After` or for 5 minutes.
+- English and Japanese.
+
+## How it works
+
+The apps read the credentials that Claude Code and Codex already store on your Mac, and call the same usage endpoints the CLIs use.
+
+| App | Credentials | Endpoint |
+| --- | --- | --- |
+| ClaudeMelt | Keychain item `Claude Code-credentials` (via `/usr/bin/security`), or `~/.claude/.credentials.json` | `https://api.anthropic.com/api/oauth/usage` |
+| CodexMelt | `~/.codex/auth.json` | `https://chatgpt.com/backend-api/wham/usage` |
+
+- The apps never refresh tokens or write credentials. If a token has expired, run the CLI once to refresh it.
+- Tokens are never logged, printed, or shown in the UI.
+- Requests use an ephemeral session, with no cache or cookies.
+
+> [!WARNING]
+> These endpoints are undocumented and may change or stop working at any time.
+
+ClaudeMelt reads the keychain through `/usr/bin/security`. macOS may ask you to allow access the first time, and again after Claude Code updates its credentials.
+
+## Requirements
+
+- macOS 26 or later
+- Logged in to Claude Code with a Claude subscription, or to Codex with ChatGPT (API key login isn't supported)
+
+## Build
+
+Requires Xcode 26 or later (Swift 6.2 or later).
+
+```sh
+scripts/build-app.sh            # builds build/ClaudeMelt.app and build/CodexMelt.app
+scripts/build-app.sh ClaudeMelt # builds one app
+```
+
+The apps are signed ad hoc.
+
+To check fetching from the command line without the UI:
+
+```sh
+swift run melt-check
+```
+
+## Configuration
+
+Settings are in the app's Settings window, and are stored in a JSON file you can edit or keep in your dotfiles.
+
+| App | Config file |
+| --- | --- |
+| ClaudeMelt | `$XDG_CONFIG_HOME/claudemelt/config.json` |
+| CodexMelt | `$XDG_CONFIG_HOME/codexmelt/config.json` |
+
+`$XDG_CONFIG_HOME` defaults to `~/.config`.
+
+```json
+{
+  "language" : "system",
+  "refreshIntervalMinutes" : 2
+}
+```
+
+| Key | Values |
+| --- | --- |
+| `language` | `system`, `en`, `ja`. A change takes effect after a restart. |
+| `refreshIntervalMinutes` | `1`, `2`, `5`, `10`, `15`, `30` |
+
+The apps reload the file when it changes. If the file is a symlink, they write to its target.
+
+## Support
+
+I maintain the apps for the services I use. If I stop using one, its app may stop being maintained.
+
+## License
+
+[MIT](LICENSE). The menu bar icons are from [Lobe Icons](https://github.com/lobehub/lobe-icons) ([MIT](Sources/MeltApp/lobe-icons/LICENSE)).
+
+AgentMelts isn't affiliated with or endorsed by Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic. Codex and ChatGPT are trademarks of OpenAI.
