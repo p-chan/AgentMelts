@@ -50,6 +50,8 @@ final class Preferences: ObservableObject {
 
     private func reload() {
         let config = file.load()
+        // The file now holds the settings, so a previous save failure no longer applies.
+        saveError = nil
         isReloading = true
         defer { isReloading = false }
         intervalMinutes = config.refreshIntervalMinutes
