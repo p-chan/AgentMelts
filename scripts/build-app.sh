@@ -1,12 +1,14 @@
 #!/bin/bash
-# Build release, assemble build/<App>.app, and sign it ad hoc.
+# Build release, assemble build/<App>.app, and sign it (ad hoc by default).
 # Usage: scripts/build-app.sh [ClaudeMelt|CodexMelt ...] (builds both by default)
+# Set CODESIGN_IDENTITY to sign with a Developer ID (Hardened Runtime) instead of ad hoc.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 VERSION="${VERSION:-0.1.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
+CODESIGN_IDENTITY="${CODESIGN_IDENTITY:--}"
 APPS=("$@")
 if [ ${#APPS[@]} -eq 0 ]; then
   APPS=(ClaudeMelt CodexMelt)
@@ -74,7 +76,12 @@ PLIST
     -output "$APP/Contents/MacOS/$NAME.tmp" "$APP/Contents/MacOS/$NAME"
   mv "$APP/Contents/MacOS/$NAME.tmp" "$APP/Contents/MacOS/$NAME"
 
-  codesign --force --sign - --timestamp=none "$APP"
+  if [ "$CODESIGN_IDENTITY" = "-" ]; then
+    codesign --force --sign - --timestamp=none "$APP"
+  else
+    # Notarization requires the Hardened Runtime and a secure timestamp.
+    codesign --force --sign "$CODESIGN_IDENTITY" --options runtime --timestamp "$APP"
+  fi
   codesign --verify --verbose=1 "$APP"
   echo "Built $APP"
 done
