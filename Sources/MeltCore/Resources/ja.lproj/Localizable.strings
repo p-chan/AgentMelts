@@ -1,0 +1,24 @@
+"error.notLoggedIn" = "ログイン情報が見つかりません(%@)";
+"error.reloginRequired" = "Claude Code に OAuth の認証情報がありません。claude で再ログインしてください";
+"error.apiKeyLogin" = "Codex が API キーでログインしているため、使用量を取得できません";
+"error.tokenExpired" = "トークンの期限切れです。%@ を一度使うと更新されます";
+"error.unauthorized" = "トークンが無効です(401)。%@ を一度使うと更新されます";
+"error.missingScope" = "トークンに user:profile スコープがありません。claude で再ログインしてください";
+"error.forbidden" = "アクセスが拒否されました(403)";
+"error.rateLimited.seconds" = "呼び出し過多(429)。%ld秒後まで自動更新を止めます";
+"error.rateLimited" = "呼び出し過多(429)。しばらく自動更新を止めます";
+"error.keychainTimeout" = "キーチェーンの読み取りがタイムアウトしました(許可ダイアログを確認してください)";
+"error.keychainFailed" = "キーチェーンを読めませんでした(security の終了コード %ld)";
+"error.http" = "サーバーエラー(HTTP %ld)";
+"error.network" = "通信エラー: %@";
+"error.invalidResponse" = "応答を解釈できません: %@";
+
+"detail.noClaudeCredentials" = "キーチェーンにも ~/.claude/.credentials.json にもありません";
+"detail.noClaudeAiOauth" = "claudeAiOauth がありません";
+"detail.noCodexAuth" = "~/.codex/auth.json がありません";
+"detail.noCodexTokens" = "auth.json に tokens がありません";
+
+"invalid.notHTTP" = "HTTP 以外の応答";
+"invalid.notJSONObject" = "JSON オブジェクトではありません";
+"invalid.claudeCredentials" = "Claude の認証情報が JSON ではありません";
+"invalid.codexAuth" = "auth.json が JSON ではありません";

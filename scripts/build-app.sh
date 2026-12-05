@@ -1,0 +1,66 @@
+#!/bin/bash
+# Build release, assemble build/<App>.app, and sign it ad hoc.
+# Usage: scripts/build-app.sh [ClaudeMelt|CodexMelt ...] (builds both by default)
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+VERSION="${VERSION:-0.1.0}"
+BUILD_NUMBER="${BUILD_NUMBER:-1}"
+APPS=("$@")
+if [ ${#APPS[@]} -eq 0 ]; then
+  APPS=(ClaudeMelt CodexMelt)
+fi
+
+BIN_DIR="$(swift build -c release --show-bin-path)"
+
+for NAME in "${APPS[@]}"; do
+  case "$NAME" in
+    ClaudeMelt | CodexMelt) ;;
+    *) echo "unknown app: $NAME" >&2; exit 1 ;;
+  esac
+
+  BUNDLE_ID="im.p-chan.${NAME}"
+  APP="build/${NAME}.app"
+
+  swift build -c release --product "$NAME"
+
+  rm -rf "$APP"
+  mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+  cp "$BIN_DIR/$NAME" "$APP/Contents/MacOS/$NAME"
+  # Resources such as translations (SwiftPM resource bundles)
+  cp -R "$BIN_DIR"/AgentMelts_*.bundle "$APP/Contents/Resources/"
+
+  cat > "$APP/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>${BUNDLE_ID}</string>
+  <key>CFBundleName</key><string>${NAME}</string>
+  <key>CFBundleDisplayName</key><string>${NAME}</string>
+  <key>CFBundleExecutable</key><string>${NAME}</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>${VERSION}</string>
+  <key>CFBundleVersion</key><string>${BUILD_NUMBER}</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>ja</string></array>
+  <key>LSMinimumSystemVersion</key><string>26.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
+PLIST
+
+  # SwiftPM records the deployment target as the SDK version in the binary.
+  # macOS uses it to decide whether to apply the new design (Liquid Glass), so set the real SDK version.
+  MIN_OS="26.0"
+  SDK_VERSION="$(xcrun --sdk macosx --show-sdk-version)"
+  vtool -set-build-version macos "$MIN_OS" "$SDK_VERSION" -replace \
+    -output "$APP/Contents/MacOS/$NAME.tmp" "$APP/Contents/MacOS/$NAME"
+  mv "$APP/Contents/MacOS/$NAME.tmp" "$APP/Contents/MacOS/$NAME"
+
+  codesign --force --sign - --timestamp=none "$APP"
+  codesign --verify --verbose=1 "$APP"
+  echo "Built $APP"
+done

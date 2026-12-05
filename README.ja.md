@@ -1,0 +1,95 @@
+# AgentMelts
+
+[English](README.md) | 日本語
+
+コーディングエージェントの使用量の上限を、どれだけ使ったかを表示する macOS のメニューバーアプリです。
+
+| アプリ | 表示する使用量 |
+| --- | --- |
+| ClaudeMelt | Claude Code（Claude Pro / Max） |
+| CodexMelt | Codex（ChatGPT Plus / Pro） |
+
+使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
+
+## 機能
+
+- 使用した割合をメニューバーに表示します。セッション（5時間）の枠を表示し、セッションの枠がなければ週次の枠を表示します。
+- メニューには、セッションと週次の枠、それぞれのリセットまでの時間、プランを表示します。
+- 既定では2分ごとに更新し、スリープから復帰した数秒後にも1回更新します。
+- レート制限（HTTP 429）を受けると、`Retry-After` の時刻まで（最長24時間。指定がなければ5分間）自動更新を止めます。
+- 英語と日本語に対応しています。
+
+## 仕組み
+
+Claude Code と Codex が Mac に保存しているログイン情報を読み、各 CLI と同じ使用量の API に問い合わせます。
+
+| アプリ | ログイン情報 | 問い合わせ先 |
+| --- | --- | --- |
+| ClaudeMelt | キーチェーンの項目 `Claude Code-credentials`（`/usr/bin/security` で読む）、または `~/.claude/.credentials.json` | `https://api.anthropic.com/api/oauth/usage` |
+| CodexMelt | `~/.codex/auth.json` | `https://chatgpt.com/backend-api/wham/usage` |
+
+- トークンの更新や、ログイン情報の書き込みはしません。トークンの期限が切れたら、CLI を一度実行して更新してください。
+- トークンをログや標準出力、画面に出すことはありません。
+- 通信には一時的なセッションを使い、キャッシュや Cookie は残しません。
+
+> [!WARNING]
+> 問い合わせ先の API は公開された仕様ではないため、予告なく変わったり使えなくなったりすることがあります。
+
+ClaudeMelt は `/usr/bin/security` でキーチェーンを読みます。初回と、Claude Code がログイン情報を更新した後に、macOS がアクセスの許可を求めることがあります。
+
+## 動作環境
+
+- macOS 26 以降
+- Claude のサブスクリプションで Claude Code にログインしているか、ChatGPT で Codex にログインしていること（API キーでのログインには対応していません）
+
+## ビルド
+
+Xcode 26 以降（Swift 6.2 以降）が必要です。
+
+```sh
+scripts/build-app.sh            # build/ClaudeMelt.app と build/CodexMelt.app を作る
+scripts/build-app.sh ClaudeMelt # 片方だけ作る
+```
+
+アプリはアドホック署名されます。
+
+画面を使わずに、コマンドラインで取得を確かめることもできます。
+
+```sh
+swift run melt-check
+```
+
+## 設定
+
+設定はアプリの設定ウィンドウで変えられます。設定は JSON ファイルに保存されるので、手で編集したり、dotfiles で管理したりもできます。
+
+| アプリ | 設定ファイル |
+| --- | --- |
+| ClaudeMelt | `$XDG_CONFIG_HOME/claudemelt/config.json` |
+| CodexMelt | `$XDG_CONFIG_HOME/codexmelt/config.json` |
+
+`$XDG_CONFIG_HOME` が未設定のときは `~/.config` を使います。
+
+```json
+{
+  "language" : "system",
+  "refreshIntervalMinutes" : 2
+}
+```
+
+| キー | 値 |
+| --- | --- |
+| `language` | `system`、`en`、`ja`。変更は再起動後に反映されます。 |
+| `refreshIntervalMinutes` | `1`、`2`、`5`、`10`、`15`、`30` |
+
+ファイルが変わると、アプリは読み直します。ファイルがシンボリックリンクの場合は、リンク先に書き込みます。
+
+## サポート
+
+作者が使っているサービスのアプリだけをメンテナンスします。作者が使わなくなったサービスのアプリは、メンテナンスを終えることがあります。
+
+## ライセンス
+
+[MIT](LICENSE)。メニューバーのアイコンは [Lobe Icons](https://github.com/lobehub/lobe-icons)（[MIT](Sources/MeltApp/lobe-icons/LICENSE)）のものです。
+
+AgentMelts は Anthropic や OpenAI とは関係がなく、推奨も受けていません。Claude と Claude Code は Anthropic の商標です。Codex と ChatGPT は OpenAI の商標です。

@@ -1,0 +1,24 @@
+"menu.settings" = "Settings…";
+"menu.refresh" = "Refresh Now";
+"menu.refreshing" = "Refreshing…";
+"menu.quit" = "Quit";
+
+"panel.updated" = "Updated %@ ago";
+"panel.updatedJustNow" = "Updated just now";
+"panel.loading" = "Loading…";
+"panel.noLimits" = "No usage limits were reported.";
+"panel.error" = "Error";
+"panel.cooldown" = "Auto-refresh resumes at %@";
+"panel.session" = "Session";
+"panel.weekly" = "Weekly";
+"panel.usage" = "%1$@ %2$ld%% used";
+"panel.resetsIn" = "Resets in %@";
+"panel.resetPending" = "Reset (updates on next refresh)";
+
+"settings.title" = "%@ Settings";
+"settings.interval" = "Refresh Interval";
+"settings.language" = "Language";
+"settings.language.system" = "System Default";
+"settings.restartNote" = "Restart %@ to apply the language change.";
+"settings.restart" = "Restart Now";
+"settings.saveFailed" = "Couldn't save to %@. Changes will be lost when the app restarts.";

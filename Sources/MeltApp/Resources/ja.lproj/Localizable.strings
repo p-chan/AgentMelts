@@ -1,0 +1,24 @@
+"menu.settings" = "設定…";
+"menu.refresh" = "今すぐ更新";
+"menu.refreshing" = "更新中…";
+"menu.quit" = "終了";
+
+"panel.updated" = "%@前に更新";
+"panel.updatedJustNow" = "たった今更新";
+"panel.loading" = "取得中…";
+"panel.noLimits" = "使用量の上限が返されませんでした";
+"panel.error" = "エラー";
+"panel.cooldown" = "%@に自動更新を再開";
+"panel.session" = "セッション";
+"panel.weekly" = "週次";
+"panel.usage" = "%1$@ %2$ld%% 使用";
+"panel.resetsIn" = "あと%@でリセット";
+"panel.resetPending" = "リセット済み（次の更新で反映）";
+
+"settings.title" = "%@設定";
+"settings.interval" = "更新間隔";
+"settings.language" = "言語";
+"settings.language.system" = "システムに合わせる";
+"settings.restartNote" = "言語の変更は再起動後に反映されます";
+"settings.restart" = "今すぐ再起動";
+"settings.saveFailed" = "%@ に保存できなかったため、変更は再起動後に元に戻ります";
