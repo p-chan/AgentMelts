@@ -23,12 +23,14 @@ final class LaunchAtLogin: ObservableObject {
         } catch {
             errorMessage = error.localizedDescription
         }
-        refresh()
+        status = SMAppService.mainApp.status
     }
 
     /// The user can change it in System Settings at any time, so re-read it when shown.
+    /// A previous error no longer applies once the state may have changed elsewhere.
     func refresh() {
         status = SMAppService.mainApp.status
+        errorMessage = nil
     }
 
     func openSystemSettings() {
