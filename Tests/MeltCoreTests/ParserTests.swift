@@ -146,3 +146,16 @@ final class JWTTests: XCTestCase {
         XCTAssertEqual(creds.accountID, "acc")
     }
 }
+
+final class RetryAfterTests: XCTestCase {
+    private func response(_ value: String) -> HTTPURLResponse {
+        HTTPURLResponse(url: URL(string: "https://example.com")!, statusCode: 429, httpVersion: nil, headerFields: ["Retry-After": value])!
+    }
+
+    func testRetryAfterIsClamped() {
+        XCTAssertEqual(HTTPClient.retryAfter(response("120")), 120)
+        XCTAssertEqual(HTTPClient.retryAfter(response("9223372036854775808")), HTTPClient.maxRetryAfter)
+        XCTAssertEqual(HTTPClient.retryAfter(response("-5")), 0)
+        XCTAssertNil(HTTPClient.retryAfter(response("inf")))
+    }
+}

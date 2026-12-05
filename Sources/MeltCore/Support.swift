@@ -47,16 +47,19 @@ public struct HTTPClient: Sendable {
         }
     }
 
-    /// Converts Retry-After (seconds or an HTTP date) to seconds.
+    /// The longest Retry-After we honor, so a bogus value can't pause refreshing indefinitely.
+    static let maxRetryAfter: TimeInterval = 24 * 60 * 60
+
+    /// Converts Retry-After (seconds or an HTTP date) to seconds, clamped to 0...maxRetryAfter.
     public static func retryAfter(_ response: HTTPURLResponse, now: Date = Date()) -> TimeInterval? {
         guard let value = response.value(forHTTPHeaderField: "Retry-After")?
             .trimmingCharacters(in: .whitespaces), !value.isEmpty else { return nil }
-        if let seconds = Double(value) { return max(0, seconds) }
+        if let seconds = Double(value), seconds.isFinite { return min(max(0, seconds), maxRetryAfter) }
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.timeZone = TimeZone(identifier: "GMT")
         formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
-        if let date = formatter.date(from: value) { return max(0, date.timeIntervalSince(now)) }
+        if let date = formatter.date(from: value) { return min(max(0, date.timeIntervalSince(now)), maxRetryAfter) }
         return nil
     }
 }
