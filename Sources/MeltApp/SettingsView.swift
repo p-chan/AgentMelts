@@ -4,9 +4,27 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var preferences: Preferences
+    @StateObject private var launchAtLogin = LaunchAtLogin()
 
     var body: some View {
         Form {
+            Section {
+                Toggle(L("settings.launchAtLogin"), isOn: Binding(
+                    get: { launchAtLogin.isEnabled },
+                    set: { launchAtLogin.setEnabled($0) }
+                ))
+            } footer: {
+                if let message = launchAtLogin.errorMessage {
+                    Text(message).foregroundStyle(.red)
+                } else if launchAtLogin.status == .requiresApproval {
+                    HStack {
+                        Text(L("settings.launchAtLogin.approval")).foregroundStyle(.secondary)
+                        Spacer()
+                        Button(L("settings.launchAtLogin.open")) { launchAtLogin.openSystemSettings() }
+                    }
+                }
+            }
+
             Section {
                 Picker(L("settings.language"), selection: $preferences.language) {
                     ForEach(AppLanguage.allCases) { language in
@@ -36,6 +54,9 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            launchAtLogin.refresh()
+        }
         .frame(width: 360)
         .fixedSize()
     }

@@ -21,4 +21,7 @@
 "settings.language.system" = "System Default";
 "settings.restartNote" = "Restart %@ to apply the language change.";
 "settings.restart" = "Restart Now";
+"settings.launchAtLogin" = "Launch at Login";
+"settings.launchAtLogin.approval" = "Allow it in System Settings to turn it on.";
+"settings.launchAtLogin.open" = "Open System Settings";
 "settings.saveFailed" = "Couldn't save to %@. Changes will be lost when the app restarts.";
