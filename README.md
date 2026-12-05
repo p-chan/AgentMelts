@@ -62,7 +62,7 @@ swift run melt-check
 
 ## Configuration
 
-Settings are in the app's Settings window, and are stored in a JSON file you can edit or keep in your dotfiles.
+Settings are in the app's Settings window. Except for launch at login, they're stored in a JSON file you can edit or keep in your dotfiles.
 
 | App | Config file |
 | --- | --- |
