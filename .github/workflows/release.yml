@@ -77,6 +77,11 @@ jobs:
           CODESIGN_IDENTITY: ${{ secrets.CODESIGN_IDENTITY }}
         run: scripts/build-app.sh "$APP"
 
+      - name: Check that the app launches
+        env:
+          APP: ${{ steps.tag.outputs.app }}
+        run: scripts/check-launch.sh "$APP"
+
       - name: Notarize and staple
         env:
           APP: ${{ steps.tag.outputs.app }}

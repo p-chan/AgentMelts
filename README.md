@@ -69,6 +69,12 @@ The apps are signed ad hoc. To sign with a Developer ID (with the Hardened Runti
 CODESIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh
 ```
 
+To check that the built apps launch without the build directory, as they do once installed:
+
+```sh
+scripts/check-launch.sh
+```
+
 To check fetching from the command line without the UI:
 
 ```sh
