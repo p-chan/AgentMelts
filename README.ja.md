@@ -6,8 +6,8 @@
 
 | アプリ | 表示する使用量 | インストール | スクリーンショット |
 | :---: | --- | --- | --- |
-| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"><br>ClaudeMelt | Claude Code<br>（Claude Pro / Max） | `brew install p-chan/tap/claudemelt` | <img src="docs/images/claudemelt-menu-bar.png" alt="メニューバーの ClaudeMelt" width="60" height="30"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="280"> |
-| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"><br>CodexMelt | Codex<br>（ChatGPT Plus / Pro） | `brew install p-chan/tap/codexmelt` | <img src="docs/images/codexmelt-menu-bar.png" alt="メニューバーの CodexMelt" width="52" height="30"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="280"> |
+| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"><br>ClaudeMelt | Claude Code<br>（Claude Pro / Max） | <pre>brew install p-chan/tap/claudemelt</pre> | <img src="docs/images/claudemelt-menu-bar.png" alt="メニューバーの ClaudeMelt" width="60" height="30"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="280"> |
+| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"><br>CodexMelt | Codex<br>（ChatGPT Plus / Pro） | <pre>brew install p-chan/tap/codexmelt</pre> | <img src="docs/images/codexmelt-menu-bar.png" alt="メニューバーの CodexMelt" width="52" height="30"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="280"> |
 
 使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
 
