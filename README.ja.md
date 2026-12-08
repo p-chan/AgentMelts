@@ -4,20 +4,12 @@
 
 コーディングエージェントの使用量の上限を、どれだけ使ったかを表示する macOS のメニューバーアプリです。
 
-| | アプリ | 表示する使用量 |
-| --- | --- | --- |
-| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"> | ClaudeMelt | Claude Code（Claude Pro / Max） |
-| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"> | CodexMelt | Codex（ChatGPT Plus / Pro） |
+| | アプリ | 表示する使用量 | スクリーンショット |
+| --- | --- | --- | --- |
+| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"> | ClaudeMelt | Claude Code（Claude Pro / Max） | <img src="docs/images/claudemelt-menu-bar.png" alt="メニューバーの ClaudeMelt" width="62" height="35"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="280"> |
+| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"> | CodexMelt | Codex（ChatGPT Plus / Pro） | <img src="docs/images/codexmelt-menu-bar.png" alt="メニューバーの CodexMelt" width="52" height="35"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="280"> |
 
 使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
-
-<p align="center">
-  <img src="docs/images/menu-bar.png" alt="メニューバーの ClaudeMelt と CodexMelt" width="141" height="35">
-</p>
-<p align="center">
-  <img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="310" align="top">
-  <img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="310" align="top">
-</p>
 
 ## 機能
 
