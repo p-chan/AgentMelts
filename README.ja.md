@@ -12,11 +12,11 @@
 使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
 
 <p align="center">
-  <img src="docs/images/menu-bar.png" alt="メニューバーの ClaudeMelt と CodexMelt" width="141" height="42">
+  <img src="docs/images/menu-bar.png" alt="メニューバーの ClaudeMelt と CodexMelt" width="141" height="35">
 </p>
 <p align="center">
-  <img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="360">
-  <img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="360">
+  <img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="310" align="top">
+  <img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="310" align="top">
 </p>
 
 ## 機能

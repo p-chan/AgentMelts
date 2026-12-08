@@ -12,11 +12,11 @@ Menu bar apps for macOS that show how much of your coding agent's usage limit yo
 Install only the ones you use. Each app runs on its own.
 
 <p align="center">
-  <img src="docs/images/menu-bar.png" alt="ClaudeMelt and CodexMelt in the menu bar" width="141" height="42">
+  <img src="docs/images/menu-bar.png" alt="ClaudeMelt and CodexMelt in the menu bar" width="141" height="35">
 </p>
 <p align="center">
-  <img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt menu" width="360">
-  <img src="docs/images/codexmelt-menu.png" alt="CodexMelt menu" width="360">
+  <img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt menu" width="310" align="top">
+  <img src="docs/images/codexmelt-menu.png" alt="CodexMelt menu" width="310" align="top">
 </p>
 
 ## Features
