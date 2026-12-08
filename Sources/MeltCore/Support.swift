@@ -1,10 +1,29 @@
 import Foundation
 
+// MARK: - Resources
+
+extension Bundle {
+    /// The SwiftPM resource bundle of `target` inside the app's Contents/Resources, where build-app.sh copies it.
+    ///
+    /// The `Bundle.module` that SwiftPM generates looks in Contents/Resources only with some toolchains.
+    /// With others, it looks next to Contents and in the build directory, so an app built elsewhere crashes at launch.
+    /// Returns nil outside an app (tests and `swift run`), where `Bundle.module` finds the bundle in the build directory.
+    public static func appResources(target: String) -> Bundle? {
+        guard let url = Bundle.main.resourceURL?.appendingPathComponent("AgentMelts_\(target).bundle") else {
+            return nil
+        }
+        return Bundle(url: url)
+    }
+
+    /// MeltCore's resources.
+    static let resources = Bundle.appResources(target: "MeltCore") ?? .module
+}
+
 // MARK: - Localization
 
 /// Looks up a string in MeltCore's translations.
 func L(_ key: String, _ arguments: CVarArg...) -> String {
-    let format = NSLocalizedString(key, bundle: .module, comment: "")
+    let format = NSLocalizedString(key, bundle: .resources, comment: "")
     return arguments.isEmpty ? format : String(format: format, arguments: arguments)
 }
 

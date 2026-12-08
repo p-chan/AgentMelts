@@ -69,6 +69,12 @@ scripts/build-app.sh ClaudeMelt # 片方だけ作る
 CODESIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh
 ```
 
+作ったアプリが、インストールしたときと同じくビルドディレクトリなしで起動するかを確かめられます。
+
+```sh
+scripts/check-launch.sh
+```
+
 画面を使わずに、コマンドラインで取得を確かめることもできます。
 
 ```sh

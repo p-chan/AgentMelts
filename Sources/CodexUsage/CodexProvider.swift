@@ -1,9 +1,14 @@
 import Foundation
 import MeltCore
 
+extension Bundle {
+    /// CodexUsage's resources. See `Bundle.appResources(target:)`.
+    static let resources = Bundle.appResources(target: "CodexUsage") ?? .module
+}
+
 /// Looks up a string in this module's translations.
 func L(_ key: String, _ arguments: CVarArg...) -> String {
-    let format = NSLocalizedString(key, bundle: .module, comment: "")
+    let format = NSLocalizedString(key, bundle: .resources, comment: "")
     return arguments.isEmpty ? format : String(format: format, arguments: arguments)
 }
 

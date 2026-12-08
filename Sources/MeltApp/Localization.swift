@@ -1,9 +1,15 @@
 import AppKit
 import Foundation
+import MeltCore
+
+extension Bundle {
+    /// MeltApp's resources. See `Bundle.appResources(target:)`.
+    static let resources = Bundle.appResources(target: "MeltApp") ?? .module
+}
 
 /// Looks up a string in the app's translations.
 func L(_ key: String, _ arguments: CVarArg...) -> String {
-    let format = NSLocalizedString(key, bundle: .module, comment: "")
+    let format = NSLocalizedString(key, bundle: .resources, comment: "")
     return arguments.isEmpty ? format : String(format: format, locale: AppLanguage.locale, arguments: arguments)
 }
 
@@ -45,7 +51,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     /// A locale with the UI language and the system's regional formats.
     static let locale: Locale = {
-        let language = Bundle.module.preferredLocalizations.first ?? "en"
+        let language = Bundle.resources.preferredLocalizations.first ?? "en"
         var components = Locale.Components(locale: .current)
         components.languageComponents = Locale.Language.Components(identifier: language)
         return Locale(components: components)

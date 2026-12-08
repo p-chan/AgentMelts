@@ -31,3 +31,4 @@ jobs:
         with:
           persist-credentials: false
       - run: scripts/build-app.sh
+      - run: scripts/check-launch.sh
