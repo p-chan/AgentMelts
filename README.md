@@ -4,10 +4,10 @@ English | [日本語](README.ja.md)
 
 Menu bar apps for macOS that show how much of your coding agent's usage limit you've used.
 
-| App | Shows usage for | Screenshot |
-| :---: | --- | --- |
-| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"><br>ClaudeMelt | Claude Code<br>(Claude Pro / Max) | <img src="docs/images/claudemelt-menu-bar.png" alt="ClaudeMelt in the menu bar" width="60" height="30"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt menu" width="280"> |
-| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"><br>CodexMelt | Codex<br>(ChatGPT Plus / Pro) | <img src="docs/images/codexmelt-menu-bar.png" alt="CodexMelt in the menu bar" width="52" height="30"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt menu" width="280"> |
+| App | Shows usage for | Install | Screenshot |
+| :---: | --- | --- | --- |
+| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"><br>ClaudeMelt | Claude Code<br>(Claude Pro / Max) | `brew install p-chan/tap/claudemelt` | <img src="docs/images/claudemelt-menu-bar.png" alt="ClaudeMelt in the menu bar" width="60" height="30"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt menu" width="280"> |
+| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"><br>CodexMelt | Codex<br>(ChatGPT Plus / Pro) | `brew install p-chan/tap/codexmelt` | <img src="docs/images/codexmelt-menu-bar.png" alt="CodexMelt in the menu bar" width="52" height="30"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt menu" width="280"> |
 
 Install only the ones you use. Each app runs on its own.
 
