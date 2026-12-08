@@ -11,17 +11,25 @@ if [ ${#APPS[@]} -eq 0 ]; then
   APPS=(ClaudeMelt CodexMelt)
 fi
 
+if [ -e .build.hidden ]; then
+  echo ".build.hidden exists, probably left by an interrupted run. Move it back to .build first." >&2
+  exit 1
+fi
+
 pid=""
 cleanup() {
   if [ -n "$pid" ]; then
     kill "$pid" 2>/dev/null || true
   fi
-  mv .build.hidden .build
+  if [ -e .build.hidden ] && [ ! -e .build ]; then
+    mv .build.hidden .build
+  fi
 }
-mv .build .build.hidden
+# Set the traps before moving .build, so a signal at any point restores it.
 trap cleanup EXIT
 # Bash skips the EXIT trap when a signal kills it, so turn signals into an exit.
 trap 'exit 1' INT TERM HUP
+mv .build .build.hidden
 
 for NAME in "${APPS[@]}"; do
   "build/${NAME}.app/Contents/MacOS/${NAME}" &
