@@ -4,10 +4,10 @@ English | [日本語](README.ja.md)
 
 Menu bar apps for macOS that show how much of your coding agent's usage limit you've used.
 
-| App | Shows usage for |
-| --- | --- |
-| ClaudeMelt | Claude Code (Claude Pro / Max) |
-| CodexMelt | Codex (ChatGPT Plus / Pro) |
+| | App | Shows usage for |
+| --- | --- | --- |
+| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"> | ClaudeMelt | Claude Code (Claude Pro / Max) |
+| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"> | CodexMelt | Codex (ChatGPT Plus / Pro) |
 
 Install only the ones you use. Each app runs on its own.
 

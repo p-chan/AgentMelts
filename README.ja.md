@@ -4,10 +4,10 @@
 
 コーディングエージェントの使用量の上限を、どれだけ使ったかを表示する macOS のメニューバーアプリです。
 
-| アプリ | 表示する使用量 |
-| --- | --- |
-| ClaudeMelt | Claude Code（Claude Pro / Max） |
-| CodexMelt | Codex（ChatGPT Plus / Pro） |
+| | アプリ | 表示する使用量 |
+| --- | --- | --- |
+| <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"> | ClaudeMelt | Claude Code（Claude Pro / Max） |
+| <img src="Icons/CodexMelt.png" alt="" width="64" height="64"> | CodexMelt | Codex（ChatGPT Plus / Pro） |
 
 使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
 
