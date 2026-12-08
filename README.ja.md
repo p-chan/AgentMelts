@@ -11,6 +11,14 @@
 
 使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
 
+<p align="center">
+  <img src="docs/images/menu-bar.png" alt="メニューバーの ClaudeMelt と CodexMelt" width="141" height="42">
+</p>
+<p align="center">
+  <img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="360">
+  <img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="360">
+</p>
+
 ## 機能
 
 - 使用した割合をメニューバーに表示します。セッション（5時間）の枠を表示し、セッションの枠がなければ週次の枠を表示します。

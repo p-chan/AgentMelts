@@ -11,6 +11,14 @@ Menu bar apps for macOS that show how much of your coding agent's usage limit yo
 
 Install only the ones you use. Each app runs on its own.
 
+<p align="center">
+  <img src="docs/images/menu-bar.png" alt="ClaudeMelt and CodexMelt in the menu bar" width="141" height="42">
+</p>
+<p align="center">
+  <img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt menu" width="360">
+  <img src="docs/images/codexmelt-menu.png" alt="CodexMelt menu" width="360">
+</p>
+
 ## Features
 
 - Shows the percentage used in the menu bar: the session (5-hour) window, or the weekly window if there's no session window.
