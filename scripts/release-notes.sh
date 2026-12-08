@@ -48,7 +48,8 @@ FILTERED="$(printf '%s\n' "$NOTES" | PRS="$PRS" awk '
 ')"
 
 # Without any pull request left, drop the empty heading and keep the changelog link.
-if ! printf '%s\n' "$FILTERED" | grep -q '^\* '; then
+# A here-string, not a pipe: grep -q exits early, and pipefail would turn printf's SIGPIPE into a miss.
+if ! grep -q '^\* ' <<< "$FILTERED"; then
   FILTERED="$(printf '%s\n' "$FILTERED" | grep -v "^## What's Changed$" | sed '/./,$!d')"
 fi
 printf '%s\n' "$FILTERED"
