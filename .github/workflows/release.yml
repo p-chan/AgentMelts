@@ -120,9 +120,10 @@ jobs:
         run: |
           # Notes start from this app's previous release, not the other app's.
           previous="$(git tag --list "$PREFIX*" --sort=-v:refname | grep -vx "$TAG" | head -1 || true)"
+          # Notes list only the pull requests that changed this app.
+          scripts/release-notes.sh "$APP" "$TAG" "$previous" > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" "build/$APP-$VERSION.zip" \
-            --repo "$GITHUB_REPOSITORY" --title "$APP $VERSION" --generate-notes \
-            ${previous:+--notes-start-tag "$previous"}
+            --repo "$GITHUB_REPOSITORY" --title "$APP $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
 
   bump-tap:
     needs: release
