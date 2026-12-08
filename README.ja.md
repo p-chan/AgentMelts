@@ -90,7 +90,7 @@ git tag claudemelt-v0.1.0
 git push origin claudemelt-v0.1.0
 ```
 
-[Release ワークフロー](.github/workflows/release.yml) が、アプリのビルド、Developer ID での署名、公証、zip を載せた GitHub Release の公開を行い、[p-chan/homebrew-tap](https://github.com/p-chan/homebrew-tap) に cask の更新を依頼します。
+[Release ワークフロー](.github/workflows/release.yml) が、アプリのビルド、Developer ID での署名、公証、zip を載せた GitHub Release の公開を行い、[p-chan/homebrew-tap](https://github.com/p-chan/homebrew-tap) に cask の更新を依頼します。リリースノートには、そのアプリを変更した PR だけを載せます（[`scripts/release-notes.sh`](scripts/release-notes.sh)）。
 
 ## 設定
 

@@ -90,7 +90,7 @@ git tag claudemelt-v0.1.0
 git push origin claudemelt-v0.1.0
 ```
 
-The [Release workflow](.github/workflows/release.yml) builds the app, signs it with Developer ID, notarizes it, publishes a GitHub Release with the zip, and asks [p-chan/homebrew-tap](https://github.com/p-chan/homebrew-tap) to bump the cask.
+The [Release workflow](.github/workflows/release.yml) builds the app, signs it with Developer ID, notarizes it, publishes a GitHub Release with the zip, and asks [p-chan/homebrew-tap](https://github.com/p-chan/homebrew-tap) to bump the cask. The release notes list only the pull requests that changed that app ([`scripts/release-notes.sh`](scripts/release-notes.sh)).
 
 ## Configuration
 
