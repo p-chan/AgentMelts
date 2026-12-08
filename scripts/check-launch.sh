@@ -11,8 +11,17 @@ if [ ${#APPS[@]} -eq 0 ]; then
   APPS=(ClaudeMelt CodexMelt)
 fi
 
+pid=""
+cleanup() {
+  if [ -n "$pid" ]; then
+    kill "$pid" 2>/dev/null || true
+  fi
+  mv .build.hidden .build
+}
 mv .build .build.hidden
-trap 'mv .build.hidden .build' EXIT
+trap cleanup EXIT
+# Bash skips the EXIT trap when a signal kills it, so turn signals into an exit.
+trap 'exit 1' INT TERM HUP
 
 for NAME in "${APPS[@]}"; do
   "build/${NAME}.app/Contents/MacOS/${NAME}" &
@@ -21,10 +30,12 @@ for NAME in "${APPS[@]}"; do
   if ! kill -0 "$pid" 2>/dev/null; then
     status=0
     wait "$pid" || status=$?
+    pid=""
     echo "$NAME exited at launch with status $status" >&2
     exit 1
   fi
   kill "$pid"
   { wait "$pid"; } 2>/dev/null || true
+  pid=""
   echo "$NAME launched"
 done
