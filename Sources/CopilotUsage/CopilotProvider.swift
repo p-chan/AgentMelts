@@ -167,7 +167,7 @@ enum Keychain {
 
 public struct CopilotProvider: UsageProvider {
     public let id = "copilot"
-    public let displayName = "Copilot"
+    public let displayName = "GitHub Copilot"
     public var http: HTTPClient
 
     static let endpoint = URL(string: "https://api.github.com/copilot_internal/user")!

@@ -23,7 +23,7 @@ Install only the ones you use. Each app runs on its own.
 
 ## How it works
 
-The apps read the credentials that Claude Code, Codex, and Copilot CLI (or the GitHub CLI) already store on your Mac, and call the same usage endpoints the coding agents use.
+The apps read the credentials that Claude Code, Codex, and GitHub Copilot CLI (or the GitHub CLI) already store on your Mac, and call the same usage endpoints the coding agents use.
 
 | App | Credentials | Endpoint |
 | --- | --- | --- |

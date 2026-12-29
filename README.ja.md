@@ -23,7 +23,7 @@
 
 ## 仕組み
 
-Claude Code、Codex、Copilot CLI（または GitHub CLI）が Mac に保存しているログイン情報を読み、各コーディングエージェントと同じ使用量の API に問い合わせます。
+Claude Code、Codex、GitHub Copilot CLI（または GitHub CLI）が Mac に保存しているログイン情報を読み、各コーディングエージェントと同じ使用量の API に問い合わせます。
 
 | アプリ | ログイン情報 | 問い合わせ先 |
 | --- | --- | --- |
