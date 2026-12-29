@@ -9,8 +9,8 @@ enum CopilotMelt {
     @MainActor static func main() {
         MeltApplication.run(MeltAppConfiguration(
             provider: CopilotProvider(),
-            // GitHub Copilot's purple.
-            tint: Color(red: 133 / 255, green: 52 / 255, blue: 243 / 255),
+            // Black, the color Lobe Icons gives Copilot; white in dark mode so it stays visible.
+            tint: .primary,
             logo: (Bundle.appResources(target: "CopilotMelt") ?? .module).url(forResource: "copilot-logo", withExtension: "pdf", subdirectory: "lobe-icons")
                 .flatMap(NSImage.init(contentsOf:)),
             configDirectory: "copilotmelt"
