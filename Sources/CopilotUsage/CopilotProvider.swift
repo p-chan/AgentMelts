@@ -30,7 +30,7 @@ public struct CopilotCredentials: Sendable {
 
 /// Finds the token that Copilot CLI would use: its own login, or else the GitHub CLI's.
 /// Once Copilot CLI has a login, its errors are reported rather than falling back,
-/// so the app never shows the usage of a different account.
+/// so the app never fetches the usage of an account that Copilot CLI doesn't use.
 public enum CopilotAuth {
     public static func load() async throws -> CopilotCredentials {
         if let account = try CopilotCLIAuth.currentAccount() {
