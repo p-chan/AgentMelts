@@ -57,7 +57,10 @@ private struct ProviderSection: View {
                 if let weekly = snapshot.weekly {
                     WindowRow(title: L("panel.weekly"), tint: tint, window: weekly, now: now)
                 }
-                if snapshot.session == nil, snapshot.weekly == nil {
+                if let monthly = snapshot.monthly {
+                    WindowRow(title: L("panel.monthly"), tint: tint, window: monthly, now: now)
+                }
+                if snapshot.session == nil, snapshot.weekly == nil, snapshot.monthly == nil {
                     Text(L("panel.noLimits")).font(.callout).foregroundStyle(.secondary)
                 }
             } else if state.error == nil {

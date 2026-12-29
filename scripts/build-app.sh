@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build release, assemble build/<App>.app, and sign it (ad hoc by default).
-# Usage: scripts/build-app.sh [ClaudeMelt|CodexMelt ...] (builds both by default)
+# Usage: scripts/build-app.sh [ClaudeMelt|CodexMelt|CopilotMelt ...] (builds all by default)
 # Set CODESIGN_IDENTITY to sign with a Developer ID (Hardened Runtime) instead of ad hoc.
 set -euo pipefail
 
@@ -11,7 +11,7 @@ BUILD_NUMBER="${BUILD_NUMBER:-1}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:--}"
 APPS=("$@")
 if [ ${#APPS[@]} -eq 0 ]; then
-  APPS=(ClaudeMelt CodexMelt)
+  APPS=(ClaudeMelt CodexMelt CopilotMelt)
 fi
 
 BIN_DIR="$(swift build -c release --show-bin-path)"
@@ -22,6 +22,7 @@ for NAME in "${APPS[@]}"; do
   case "$NAME" in
     ClaudeMelt) PROVIDER=ClaudeUsage ;;
     CodexMelt) PROVIDER=CodexUsage ;;
+    CopilotMelt) PROVIDER=CopilotUsage ;;
     *) echo "unknown app: $NAME" >&2; exit 1 ;;
   esac
 

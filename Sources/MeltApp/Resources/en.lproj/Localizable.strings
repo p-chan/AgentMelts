@@ -11,6 +11,7 @@
 "panel.cooldown" = "Auto-refresh resumes at %@";
 "panel.session" = "Session";
 "panel.weekly" = "Weekly";
+"panel.monthly" = "Monthly";
 "panel.usage" = "%1$@ %2$ld%% used";
 "panel.resetsIn" = "Resets in %@";
 "panel.resetPending" = "Reset (updates on next refresh)";

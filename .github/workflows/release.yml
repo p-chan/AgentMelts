@@ -1,4 +1,4 @@
-# Push a tag such as claudemelt-v0.1.0 or codexmelt-v0.1.0 to release that app:
+# Push a tag such as claudemelt-v0.1.0, codexmelt-v0.1.0, or copilotmelt-v0.1.0 to release that app:
 # build, sign with Developer ID, notarize, publish a GitHub Release, and ask the
 # Homebrew tap to bump its cask.
 name: Release
@@ -8,6 +8,7 @@ on:
     tags:
       - claudemelt-v*
       - codexmelt-v*
+      - copilotmelt-v*
 
 permissions: {}
 
@@ -38,6 +39,7 @@ jobs:
           case "$TAG" in
             claudemelt-v*) app=ClaudeMelt ;;
             codexmelt-v*) app=CodexMelt ;;
+            copilotmelt-v*) app=CopilotMelt ;;
             *) echo "unexpected tag: $TAG" >&2; exit 1 ;;
           esac
           version="${TAG#*-v}"
@@ -118,7 +120,7 @@ jobs:
           VERSION: ${{ steps.tag.outputs.version }}
           PREFIX: ${{ steps.tag.outputs.prefix }}
         run: |
-          # Notes start from this app's previous release, not the other app's.
+          # Notes start from this app's previous release, not another app's.
           previous="$(git tag --list "$PREFIX*" --sort=-v:refname | grep -vx "$TAG" | head -1 || true)"
           # Notes list only the pull requests that changed this app.
           scripts/release-notes.sh "$APP" "$TAG" "$previous" > "$RUNNER_TEMP/notes.md"

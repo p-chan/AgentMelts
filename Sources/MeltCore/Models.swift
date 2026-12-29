@@ -26,12 +26,14 @@ public struct RateWindow: Sendable, Equatable, Codable {
 public struct UsageSnapshot: Sendable, Equatable, Codable {
     public var session: RateWindow?
     public var weekly: RateWindow?
+    public var monthly: RateWindow?
     public var plan: String?
     public var fetchedAt: Date
 
-    public init(session: RateWindow?, weekly: RateWindow?, plan: String?, fetchedAt: Date) {
+    public init(session: RateWindow?, weekly: RateWindow?, monthly: RateWindow? = nil, plan: String?, fetchedAt: Date) {
         self.session = session
         self.weekly = weekly
+        self.monthly = monthly
         self.plan = plan
         self.fetchedAt = fetchedAt
     }
