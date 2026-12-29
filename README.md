@@ -8,7 +8,7 @@ Menu bar apps for macOS that show how much of your coding agent's usage limit yo
 | :---: | --- | --- | --- |
 | <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"><br>ClaudeMelt | Claude Code<br>(Claude Pro / Max) | <img src="docs/images/claudemelt-menu-bar.png" alt="ClaudeMelt in the menu bar" width="60" height="30"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt menu" width="280"> | `brew install p-chan/tap/claudemelt`<br>or [download the zip](https://github.com/p-chan/AgentMelts/releases?q=claudemelt) |
 | <img src="Icons/CodexMelt.png" alt="" width="64" height="64"><br>CodexMelt | Codex<br>(ChatGPT Plus / Pro) | <img src="docs/images/codexmelt-menu-bar.png" alt="CodexMelt in the menu bar" width="52" height="30"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt menu" width="280"> | `brew install p-chan/tap/codexmelt`<br>or [download the zip](https://github.com/p-chan/AgentMelts/releases?q=codexmelt) |
-| <img src="Icons/CopilotMelt.png" alt="" width="64" height="64"><br>CopilotMelt | GitHub Copilot<br>(paid plans) | | `brew install p-chan/tap/copilotmelt`<br>or [download the zip](https://github.com/p-chan/AgentMelts/releases?q=copilotmelt) |
+| <img src="Icons/CopilotMelt.png" alt="" width="64" height="64"><br>CopilotMelt | GitHub Copilot<br>(paid plans) | <img src="docs/images/copilotmelt-menu-bar.png" alt="CopilotMelt in the menu bar" width="52" height="30"><br><img src="docs/images/copilotmelt-menu.png" alt="CopilotMelt menu" width="280"> | `brew install p-chan/tap/copilotmelt`<br>or [download the zip](https://github.com/p-chan/AgentMelts/releases?q=copilotmelt) |
 
 Install only the ones you use. Each app runs on its own.
 

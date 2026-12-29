@@ -8,7 +8,7 @@
 | :---: | --- | --- | --- |
 | <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"><br>ClaudeMelt | Claude Code<br>（Claude Pro / Max） | <img src="docs/images/claudemelt-menu-bar.png" alt="メニューバーの ClaudeMelt" width="60" height="30"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="280"> | `brew install p-chan/tap/claudemelt`<br>または [zip をダウンロード](https://github.com/p-chan/AgentMelts/releases?q=claudemelt) |
 | <img src="Icons/CodexMelt.png" alt="" width="64" height="64"><br>CodexMelt | Codex<br>（ChatGPT Plus / Pro） | <img src="docs/images/codexmelt-menu-bar.png" alt="メニューバーの CodexMelt" width="52" height="30"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="280"> | `brew install p-chan/tap/codexmelt`<br>または [zip をダウンロード](https://github.com/p-chan/AgentMelts/releases?q=codexmelt) |
-| <img src="Icons/CopilotMelt.png" alt="" width="64" height="64"><br>CopilotMelt | GitHub Copilot<br>（有料プラン） | | `brew install p-chan/tap/copilotmelt`<br>または [zip をダウンロード](https://github.com/p-chan/AgentMelts/releases?q=copilotmelt) |
+| <img src="Icons/CopilotMelt.png" alt="" width="64" height="64"><br>CopilotMelt | GitHub Copilot<br>（有料プラン） | <img src="docs/images/copilotmelt-menu-bar.png" alt="メニューバーの CopilotMelt" width="52" height="30"><br><img src="docs/images/copilotmelt-menu.png" alt="CopilotMelt のメニュー" width="280"> | `brew install p-chan/tap/copilotmelt`<br>または [zip をダウンロード](https://github.com/p-chan/AgentMelts/releases?q=copilotmelt) |
 
 使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
 
