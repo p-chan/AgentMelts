@@ -1,0 +1,8 @@
+"error.reloginRequired" = "トークンが無効です(401)。%@ でログインし直してください";
+"error.tokenNotFound" = "%@ の Copilot CLI のトークンがキーチェーンにありません。copilot login でログインし直してください";
+"error.unsupportedHost" = "Copilot CLI のログイン先 %@ には対応していません";
+"error.keychainTimeout" = "キーチェーンの読み取りがタイムアウトしました。macOS に確認されたら許可してください";
+"error.keychainFailed" = "キーチェーンを読み取れませんでした(security の終了コード %ld)";
+"detail.noLogin" = "copilot login か gh auth login でログインしてください";
+"invalid.copilotConfig" = "Copilot CLI の config.json を読み取れません";
+"invalid.ghToken" = "GitHub CLI のトークンをデコードできません";

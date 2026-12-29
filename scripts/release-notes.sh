@@ -1,7 +1,7 @@
 #!/bin/bash
 # Print the release notes for one app: GitHub's generated notes, keeping only the pull requests
-# that changed what goes into that app, so one app's notes don't list the other app's changes.
-# Usage: scripts/release-notes.sh <ClaudeMelt|CodexMelt> <tag> [previous-tag]
+# that changed what goes into that app, so one app's notes don't list the other apps' changes.
+# Usage: scripts/release-notes.sh <ClaudeMelt|CodexMelt|CopilotMelt> <tag> [previous-tag]
 # Needs gh with access to the repository (set GH_TOKEN in CI) and the tags fetched locally.
 set -euo pipefail
 
@@ -14,6 +14,7 @@ PREVIOUS="${3:-}"
 case "$APP" in
   ClaudeMelt) PROVIDER=ClaudeUsage ;;
   CodexMelt) PROVIDER=CodexUsage ;;
+  CopilotMelt) PROVIDER=CopilotUsage ;;
   *) echo "unknown app: $APP" >&2; exit 1 ;;
 esac
 

@@ -1,0 +1,8 @@
+"error.reloginRequired" = "The token is invalid (401). Log in again with %@.";
+"error.tokenNotFound" = "Couldn't find the Copilot CLI token for %@ in the keychain. Log in again with copilot login.";
+"error.unsupportedHost" = "Copilot CLI is logged in to %@, which isn't supported.";
+"error.keychainTimeout" = "Reading the keychain timed out. Allow access if macOS asks.";
+"error.keychainFailed" = "Couldn't read the keychain (security exited with %ld).";
+"detail.noLogin" = "log in with copilot login or gh auth login";
+"invalid.copilotConfig" = "couldn't read Copilot CLI's config.json";
+"invalid.ghToken" = "couldn't decode the GitHub CLI token";

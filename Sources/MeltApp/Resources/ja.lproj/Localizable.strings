@@ -11,6 +11,7 @@
 "panel.cooldown" = "%@に自動更新を再開";
 "panel.session" = "セッション";
 "panel.weekly" = "週次";
+"panel.monthly" = "月次";
 "panel.usage" = "%1$@ %2$ld%% 使用";
 "panel.resetsIn" = "あと%@でリセット";
 "panel.resetPending" = "リセット済み（次の更新で反映）";

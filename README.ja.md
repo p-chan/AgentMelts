@@ -8,13 +8,14 @@
 | :---: | --- | --- | --- |
 | <img src="Icons/ClaudeMelt.png" alt="" width="64" height="64"><br>ClaudeMelt | Claude Code<br>（Claude Pro / Max） | <img src="docs/images/claudemelt-menu-bar.png" alt="メニューバーの ClaudeMelt" width="60" height="30"><br><img src="docs/images/claudemelt-menu.png" alt="ClaudeMelt のメニュー" width="280"> | `brew install p-chan/tap/claudemelt`<br>または [zip をダウンロード](https://github.com/p-chan/AgentMelts/releases?q=claudemelt) |
 | <img src="Icons/CodexMelt.png" alt="" width="64" height="64"><br>CodexMelt | Codex<br>（ChatGPT Plus / Pro） | <img src="docs/images/codexmelt-menu-bar.png" alt="メニューバーの CodexMelt" width="52" height="30"><br><img src="docs/images/codexmelt-menu.png" alt="CodexMelt のメニュー" width="280"> | `brew install p-chan/tap/codexmelt`<br>または [zip をダウンロード](https://github.com/p-chan/AgentMelts/releases?q=codexmelt) |
+| <img src="Icons/CopilotMelt.png" alt="" width="64" height="64"><br>CopilotMelt | GitHub Copilot<br>（有料プラン） | | `brew install p-chan/tap/copilotmelt`<br>または [zip をダウンロード](https://github.com/p-chan/AgentMelts/releases?q=copilotmelt) |
 
 使っているサービスのアプリだけを入れてください。アプリはそれぞれ単独で動きます。
 
 ## 機能
 
-- 使用した割合をメニューバーに表示します。セッション（5時間）の枠を表示し、セッションの枠がなければ週次の枠を表示します。
-- メニューには、セッションと週次の枠、それぞれのリセットまでの時間、プランを表示します。
+- 使用した割合をメニューバーに表示します。セッション（5時間）の枠を表示し、セッションの枠がなければ週次の枠を表示します。Copilot には月次の枠しかないので、CopilotMelt は月次の枠を表示します。
+- メニューには、セッションと週次の枠（Copilot は月次の枠）、それぞれのリセットまでの時間、プランを表示します。
 - 既定では2分ごとに更新し、スリープから復帰した数秒後にも1回更新します。
 - レート制限（HTTP 429）を受けると、`Retry-After` の時刻まで（最長24時間。指定がなければ5分間）自動更新を止めます。
 - 設定画面で、ログイン時に起動するようにできます。Mac ごとの設定なので、設定ファイルには保存しません。
@@ -22,21 +23,24 @@
 
 ## 仕組み
 
-Claude Code と Codex が Mac に保存しているログイン情報を読み、各 CLI と同じ使用量の API に問い合わせます。
+Claude Code、Codex、Copilot CLI（または GitHub CLI）が Mac に保存しているログイン情報を読み、各コーディングエージェントと同じ使用量の API に問い合わせます。
 
 | アプリ | ログイン情報 | 問い合わせ先 |
 | --- | --- | --- |
 | ClaudeMelt | キーチェーンの項目 `Claude Code-credentials`（`/usr/bin/security` で読む）、または `~/.claude/.credentials.json` | `https://api.anthropic.com/api/oauth/usage` |
 | CodexMelt | `~/.codex/auth.json` | `https://chatgpt.com/backend-api/wham/usage` |
+| CopilotMelt | キーチェーンの項目 `copilot-cli`、Copilot CLI 自身のログイン情報がなければ `gh:github.com`（`/usr/bin/security` で読む） | `https://api.github.com/copilot_internal/user` |
 
-- トークンの更新や、ログイン情報の書き込みはしません。トークンの期限が切れたら、CLI を一度実行して更新してください。
+- トークンの更新や、ログイン情報の書き込みはしません。トークンの期限が切れたら、CLI を一度実行して更新してください。CopilotMelt の場合は、`copilot login` か `gh auth login` でログインし直してください。
 - トークンをログや標準出力、画面に出すことはありません。
 - 通信には一時的なセッションを使い、キャッシュや Cookie は残しません。
 
 > [!WARNING]
 > 問い合わせ先の API は公開された仕様ではないため、予告なく変わったり使えなくなったりすることがあります。
 
-ClaudeMelt は `/usr/bin/security` でキーチェーンを読みます。初回と、Claude Code がログイン情報を更新した後に、macOS がアクセスの許可を求めることがあります。
+ClaudeMelt と CopilotMelt は `/usr/bin/security` でキーチェーンを読みます。初回と、CLI がログイン情報を更新した後に、macOS がアクセスの許可を求めることがあります。
+
+CopilotMelt は Copilot CLI と同じく、`copilot login` でログインしたアカウントを使い、なければ GitHub CLI の有効なアカウントを使います。環境変数のトークンと、Copilot CLI が平文で保存したトークンは読みません。対応しているのは github.com だけです。
 
 ## インストール
 
@@ -45,6 +49,7 @@ ClaudeMelt は `/usr/bin/security` でキーチェーンを読みます。初回
 ```sh
 brew install p-chan/tap/claudemelt
 brew install p-chan/tap/codexmelt
+brew install p-chan/tap/copilotmelt
 ```
 
 [Releases](https://github.com/p-chan/AgentMelts/releases) から zip をダウンロードすることもできます。アプリは Developer ID で署名され、Apple の公証を受けています。
@@ -52,15 +57,15 @@ brew install p-chan/tap/codexmelt
 ## 動作環境
 
 - Apple シリコンの Mac で macOS 26 以降
-- Claude のサブスクリプションで Claude Code にログインしているか、ChatGPT で Codex にログインしていること（API キーでのログインには対応していません）
+- Claude のサブスクリプションで Claude Code にログインしているか、ChatGPT で Codex にログインしているか（API キーでのログインには対応していません）、Copilot を使えるアカウントで Copilot CLI か [GitHub CLI](https://cli.github.com) にログインしていること
 
 ## ビルド
 
 Xcode 26 以降（Swift 6.2 以降）が必要です。
 
 ```sh
-scripts/build-app.sh            # build/ClaudeMelt.app と build/CodexMelt.app を作る
-scripts/build-app.sh ClaudeMelt # 片方だけ作る
+scripts/build-app.sh            # すべてのアプリを build/ に作る
+scripts/build-app.sh ClaudeMelt # 1つだけ作る
 ```
 
 アプリはアドホック署名されます。Developer ID で署名する（Hardened Runtime を有効にする）ときは、`CODESIGN_IDENTITY` を指定します。
@@ -83,7 +88,7 @@ swift run melt-check
 
 ## リリース
 
-アプリごとにリリースします。`claudemelt-v<バージョン>` か `codexmelt-v<バージョン>` のタグを push します。
+アプリごとにリリースします。`claudemelt-v<バージョン>`、`codexmelt-v<バージョン>`、`copilotmelt-v<バージョン>` のいずれかのタグを push します。
 
 ```sh
 git tag claudemelt-v0.1.0
@@ -100,6 +105,7 @@ git push origin claudemelt-v0.1.0
 | --- | --- |
 | ClaudeMelt | `$XDG_CONFIG_HOME/claudemelt/config.json` |
 | CodexMelt | `$XDG_CONFIG_HOME/codexmelt/config.json` |
+| CopilotMelt | `$XDG_CONFIG_HOME/copilotmelt/config.json` |
 
 `$XDG_CONFIG_HOME` が未設定のときは `~/.config` を使います。
 
@@ -125,4 +131,4 @@ git push origin claudemelt-v0.1.0
 
 [MIT](LICENSE)。メニューバーのアイコンと、アプリのアイコンに入っているロゴは [Lobe Icons](https://github.com/lobehub/lobe-icons)（[MIT](Sources/ClaudeMelt/lobe-icons/LICENSE)）のものです。
 
-AgentMelts は Anthropic や OpenAI とは関係がなく、推奨も受けていません。Claude と Claude Code は Anthropic の商標です。Codex と ChatGPT は OpenAI の商標です。
+AgentMelts は Anthropic、OpenAI、GitHub とは関係がなく、推奨も受けていません。Claude と Claude Code は Anthropic の商標です。Codex と ChatGPT は OpenAI の商標です。GitHub と GitHub Copilot は GitHub の商標です。

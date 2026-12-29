@@ -53,8 +53,8 @@ final class UsageStore: ObservableObject {
 
     /// The menu bar text. The logo identifies the provider, so it's not included.
     var menuBarTitle: String {
-        // Fall back to the weekly window when there's no session window (e.g. Codex Plus).
-        guard let window = state.snapshot?.session ?? state.snapshot?.weekly else {
+        // Show the shortest window there is: Codex Plus has no session window, and Copilot has only a monthly one.
+        guard let window = state.snapshot?.session ?? state.snapshot?.weekly ?? state.snapshot?.monthly else {
             return "--"
         }
         let percent = Int(window.clampedUsedPercent.rounded())

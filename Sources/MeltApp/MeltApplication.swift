@@ -2,7 +2,7 @@ import AppKit
 import MeltCore
 import SwiftUI
 
-/// What makes each app (ClaudeMelt, CodexMelt) different. Everything else is shared.
+/// What makes each app (ClaudeMelt, CodexMelt, CopilotMelt) different. Everything else is shared.
 public struct MeltAppConfiguration {
     public var provider: any UsageProvider
     /// The bar color in the menu.
